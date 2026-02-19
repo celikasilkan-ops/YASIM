@@ -1,0 +1,1242 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YASİM v44.27 - Tam Teşekküllü Profesyonel</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+<script src="https://unpkg.com/html5-qrcode" type="text/javascript"></script>
+<style>
+:root { --primary: #6366f1; --primary-dark: #4f46e5; --secondary: #8b5cf6; --bg-color: #f8fafc; --card-bg: #ffffff; --text-main: #1e293b; --text-light: #64748b; --border-radius: 16px; --sidebar-bg: #0f172a; }
+body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: var(--bg-color); background-image: radial-gradient(#e2e8f0 1px, transparent 1px); background-size: 20px 20px; padding-bottom: 50px; color: var(--text-main); overflow-x: hidden; }
+.navbar-custom { background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(226, 232, 240, 0.8); padding: 15px 0; margin-bottom: 30px; box-shadow: 0 4px 30px rgba(0, 0, 0, 0.03); position: sticky; top: 0; z-index: 100; }
+.brand-text { font-weight: 800; font-size: 1.4rem; background: linear-gradient(135deg, var(--primary), var(--secondary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; letter-spacing: -0.5px; color: #1e293b; }
+.navbar .badge { background-color: #000 !important; color: #22c55e !important; border: 1px solid #22c55e; }
+.sidebar-container { background-color: var(--sidebar-bg); color: white; border-radius: var(--border-radius); padding: 30px 20px; box-shadow: 0 20px 50px -10px rgba(0,0,0,0.3); height: auto; position: static; margin-top: 30px; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 15px; }
+.sidebar-header { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1.5px; color: #94a3b8; font-weight: 800; grid-column: 1 / -1; margin-top: 15px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 8px; text-align: center; color: #f59e0b; text-shadow: 0 0 10px rgba(245, 158, 11, 0.3); }
+.header-purple-flow { background: linear-gradient(270deg, #2e1065, #7e22ce, #a855f7, #6b21a8, #2e1065); background-size: 400% 400%; -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: darkPurpleFlow 6s ease infinite; font-weight: 900; letter-spacing: 2px; text-shadow: 0px 0px 10px rgba(126, 34, 206, 0.3); }
+.header-red-flow { background: linear-gradient(270deg, #991b1b, #dc2626, #f87171, #ef4444, #7f1d1d); background-size: 400% 400%; -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: darkPurpleFlow 5s ease infinite; font-weight: 900; letter-spacing: 1px; text-shadow: 0px 0px 12px rgba(220, 38, 38, 0.5); }
+@keyframes darkPurpleFlow { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+.menu-link { display: flex; align-items: center; padding: 12px 15px; color: #cbd5e1; text-decoration: none; border-radius: 12px; background-color: rgba(255, 255, 255, 0.03); transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); font-weight: 600; position: relative; overflow: hidden; cursor: pointer; justify-content: flex-start; text-align: left; border: 1px solid rgba(255,255,255,0.05); font-size: 0.85rem; }
+.menu-link:hover { background-color: rgba(255, 255, 255, 0.1); color: white; transform: translateY(-3px); }
+.menu-link.active { background: linear-gradient(90deg, var(--primary), var(--primary-dark)); color: white; box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4); }
+.menu-link.game-link { border: 1px solid rgba(239, 68, 68, 0.2); }
+.menu-link.game-link:hover { background: rgba(220, 38, 38, 0.1); border-color: #ef4444; }
+.menu-link.game-link i { color: #f87171; } .menu-link i { font-size: 1.1rem; margin-right: 10px; color: #a5b4fc; width: 20px; text-align: center; } .menu-link.active i { color: white; }
+.card-panel { background: var(--card-bg); border-radius: var(--border-radius); padding: 30px; box-shadow: 0 10px 40px -10px rgba(0,0,0,0.05); height: 100%; border: 1px solid #f1f5f9; position: relative; z-index: 20; transition: transform 0.3s ease; }
+.panel-title { font-weight: 700; color: var(--text-main); margin-bottom: 0; font-size: 1.1rem; display: flex; align-items: center; gap: 10px; }
+.form-label { font-size: 0.75rem; font-weight: 700; color: var(--text-light); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px; }
+.form-control, .form-select { font-size: 0.9rem; border-radius: 10px; padding: 12px 15px; border: 2px solid #e2e8f0; background-color: #f8fafc; transition: all 0.2s ease; font-weight: 500; }
+.form-control:focus, .form-select:focus { border-color: var(--primary); background-color: #fff; box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1); }
+.form-control[readonly] { background-color: #e2e8f0 !important; border-color: #cbd5e1 !important; }
+.custom-dropdown-wrapper { position: relative; }
+.account-dropdown { position: absolute; top: 105%; left: 0; width: 100%; max-height: 250px; overflow-y: auto; background: white; border: 1px solid #e2e8f0; border-radius: 12px; box-shadow: 0 20px 40px -5px rgba(0,0,0,0.1); z-index: 1000; display: none; padding: 5px; }
+.dropdown-item-custom { padding: 10px 12px; border-radius: 8px; cursor: pointer; font-size: 0.85rem; display: flex; align-items: center; color: var(--text-main); transition: 0.1s; }
+.dropdown-item-custom:hover { background-color: #eff6ff; color: var(--primary); font-weight: 600; }
+.code-badge { background-color: #f1f5f9; color: var(--text-main); padding: 3px 8px; border-radius: 6px; margin-right: 10px; font-size: 0.75rem; font-family: monospace; font-weight: bold; border: 1px solid #cbd5e1; }
+.yevmiye-container { background: #fff; border-radius: var(--border-radius); padding: 15px; padding-top: 25px; border: 1px solid #e2e8f0; }
+
+/* 1. ASIL DEFTER (KÖŞELİ PARANTEZLİ) - SOLDAKİ */
+.custom-frame { position: relative; min-height: 320px; padding: 30px 15px; border-left: 4px solid #000000; border-right: 4px solid #000000; margin-top: 15px; background: white; }
+.custom-frame::before { content: ''; position: absolute; top: 0; left: 0; width: 35%; height: 4px; background-color: #000000; }
+.custom-frame::after { content: ''; position: absolute; top: 0; right: 0; width: 35%; height: 4px; background-color: #000000; }
+.date-header { position: absolute; top: 0; left: 50%; transform: translate(-50%, -50%); background-color: white; padding: 0 20px; font-size: 1.5rem; font-weight: 900; color: #000000; z-index: 10; white-space: nowrap; font-family: 'Courier New', Courier, monospace; }
+.bottom-lines { position: absolute; bottom: 0; left: 0; right: 0; height: 4px; }
+.line-left { position: absolute; left: 0; width: 35%; height: 100%; background: #000000; }
+.line-right { position: absolute; right: 0; width: 35%; height: 100%; background: #000000; }
+
+/* 2. SAĞDAKİ YENİ ÇİZGİLİ DEFTER (SADECE ORTA ÇİZGİ) */
+.simple-line-frame { position: relative; min-height: 320px; padding: 30px 15px; margin-top: 15px; background: white; background-image: linear-gradient(to right, transparent 49.5%, #000000 49.5%, #000000 50.5%, transparent 50.5%); }
+
+.transaction-row { display: flex; width: 100%; margin-bottom: 15px; align-items: flex-start; }
+.col-left { width: 50%; padding: 0 10px; } .col-right { width: 50%; padding-right: 10px; padding-left: 2.9cm; } 
+.entry-box { border-bottom: 1px dashed #cbd5e1; padding-bottom: 6px; display: block; }
+.account-name { font-weight: 700; font-size: 0.95rem; color: #0f172a; margin-bottom: 3px; display: block; }
+.account-amount { font-family: 'Inter', sans-serif; font-weight: 500; font-size: 0.9rem; color: #475569; display: block; }
+.export-btn-group .btn { margin-left: 5px; font-weight: 600; font-size: 0.75rem; border-radius: 8px; padding: 6px 12px; }
+.btn-primary-modern { background: linear-gradient(135deg, var(--primary), var(--secondary)); border: none; color: white; border-radius: 10px; font-weight: 600; transition: 0.3s; box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3); }
+.btn-primary-modern:hover { transform: translateY(-2px); box-shadow: 0 6px 15px rgba(99, 102, 241, 0.4); color: white; }
+.btn-ai-purple-flow { width: 100%; border: none; border-radius: 12px; padding: 20px; color: white; font-size: 1rem; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; margin-top: 20px; cursor: pointer; background: linear-gradient(270deg, #6366f1, #8b5cf6, #d946ef, #4f46e5); background-size: 300% 300%; animation: purpleFlow 10s ease infinite; box-shadow: 0 10px 20px rgba(139, 92, 246, 0.3); transition: all 0.3s ease; }
+.btn-ai-purple-flow:hover { transform: translateY(-3px); box-shadow: 0 15px 30px rgba(139, 92, 246, 0.5); }
+@keyframes purpleFlow { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+.game-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.95); backdrop-filter: blur(5px); z-index: 10000; display: none; align-items: center; justify-content: center; }
+.game-window { width: 95%; max-width: 900px; background: #fff; border-radius: 20px; padding: 30px; position: relative; max-height: 90vh; overflow-y: auto; box-shadow: 0 0 50px rgba(220, 38, 38, 0.3); animation: popUp 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.game-close-btn { position: absolute; top: 20px; right: 20px; font-size: 1.5rem; cursor: pointer; color: #ef4444; }
+.score-board { display: flex; justify-content: space-between; margin-bottom: 20px; background: #f1f5f9; padding: 15px; border-radius: 12px; font-weight: 700; }
+.question-box { font-size: 1.5rem; text-align: center; margin: 30px 0; font-weight: 800; color: #1e293b; }
+.options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+.option-btn { padding: 20px; border: 2px solid #e2e8f0; border-radius: 12px; background: white; font-size: 1.1rem; font-weight: 600; cursor: pointer; transition: 0.2s; text-align: left; }
+.option-btn:hover { border-color: var(--primary); background: #eff6ff; }
+.option-btn.correct { background: #dcfce7 !important; border-color: #22c55e !important; color: #15803d; }
+.option-btn.wrong { background: #fee2e2 !important; border-color: #ef4444 !important; color: #991b1b; }
+.scenario-box { background: #fffbeb; border-left: 5px solid #f59e0b; padding: 20px; font-size: 1.1rem; margin-bottom: 25px; border-radius: 8px; color: #78350f; font-weight: 600; }
+.audit-ticket { border: 2px solid #ef4444; background: #fff5f5; padding: 20px; border-radius: 10px; margin-bottom: 20px; transform: rotate(-1deg); box-shadow: 2px 2px 10px rgba(0,0,0,0.1); }
+.tetris-area { display: flex; height: 400px; gap: 20px; margin-top: 20px; }
+.tetris-zone { flex: 1; border: 3px dashed #cbd5e1; border-radius: 15px; display: flex; align-items: center; justify-content: center; flex-direction: column; font-weight: 900; font-size: 2rem; color: #94a3b8; transition: 0.3s; cursor: pointer; }
+.tetris-zone:hover { border-color: var(--primary); background: #eff6ff; color: var(--primary); }
+.tetris-zone.active-zone { border-color: #22c55e; background: #dcfce7; color: #15803d; }
+.tetris-block { background: #1e293b; color: white; padding: 15px 30px; border-radius: 10px; font-size: 1.2rem; font-weight: 800; animation: dropDown 0.5s ease; margin-bottom: 20px; }
+.factory-stage { display: flex; justify-content: space-between; align-items: center; margin: 30px 0; position: relative; }
+.stage-node { width: 80px; height: 80px; border-radius: 50%; background: #e2e8f0; display: flex; align-items: center; justify-content: center; font-weight: 800; color: #64748b; border: 4px solid white; box-shadow: 0 4px 10px rgba(0,0,0,0.1); z-index: 2; transition: 0.3s; }
+.stage-node.active { background: #3b82f6; color: white; transform: scale(1.1); }
+.stage-line { position: absolute; top: 40px; left: 0; width: 100%; height: 4px; background: #e2e8f0; z-index: 1; }
+.stage-progress { height: 100%; background: #3b82f6; width: 0%; transition: 1s; }
+.ai-chat-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.6); backdrop-filter: blur(8px); z-index: 9999; display: none; align-items: center; justify-content: center; }
+.ai-chat-window { width: 95%; max-width: 420px; height: 650px; background: #ffffff; border-radius: 24px; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25); display: flex; flex-direction: column; overflow: hidden; }
+.chat-header { background: #ffffff; padding: 20px; border-bottom: 1px solid #f1f5f9; display: flex; justify-content: space-between; align-items: center; }
+.chat-body { flex-grow: 1; padding: 20px; overflow-y: auto; background-color: #f8fafc; display: flex; flex-direction: column; gap: 12px; }
+.message { max-width: 85%; padding: 12px 16px; border-radius: 16px; font-size: 0.9rem; line-height: 1.5; box-shadow: 0 2px 5px rgba(0,0,0,0.02); animation: slideIn 0.3s ease; }
+.message.ai { background: #ffffff; color: #334155; align-self: flex-start; border-bottom-left-radius: 4px; border: 1px solid #e2e8f0; }
+.message.user { background: var(--primary); color: white; align-self: flex-end; border-bottom-right-radius: 4px; box-shadow: 0 4px 10px rgba(99, 102, 241, 0.2); }
+.chat-footer { padding: 15px; background: white; display: flex; gap: 10px; align-items: center; border-top: 1px solid #f1f5f9; }
+.chat-input { flex-grow: 1; border: 2px solid #e2e8f0; border-radius: 50px; padding: 12px 20px; outline: none; transition: 0.2s; background: #f8fafc; }
+.chat-input:focus { border-color: var(--primary); background: white; }
+.btn-mic { width: 45px; height: 45px; border-radius: 50%; border: none; background: #f1f5f9; color: var(--text-main); display: flex; align-items: center; justify-content: center; cursor: pointer; transition: 0.2s; }
+.btn-mic:hover { background: #e2e8f0; } .btn-mic.listening { background: #ef4444; color: white; animation: pulse 1.5s infinite; }
+.btn-send { width: 45px; height: 45px; border-radius: 50%; border: none; background: var(--primary); color: white; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: 0.2s; }
+.btn-send:hover { transform: scale(1.1); background: var(--primary-dark); }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } } @keyframes popUp { from { transform: scale(0.9); opacity: 0; } to { transform: scale(1); opacity: 1; } } @keyframes slideIn { from { transform: translateY(10px); opacity: 0; } to { transform: translateY(0); opacity: 1; } } @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.1); } 100% { transform: scale(1); } }
+.card-scene { perspective: 1000px; width: 100%; height: 350px; cursor: pointer; margin-bottom: 20px; }
+.card-object { width: 100%; height: 100%; position: relative; transition: transform 0.6s; transform-style: preserve-3d; box-shadow: 0 15px 35px rgba(0,0,0,0.1); border-radius: 20px; }
+.card-face { position: absolute; width: 100%; height: 100%; backface-visibility: hidden; border-radius: 20px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px; }
+.card-front { background: linear-gradient(135deg, #6366f1, #8b5cf6); color: white; }
+.card-back { background: white; color: #1e293b; transform: rotateY(180deg); border: 4px solid #8b5cf6; }
+.doc-paper { background: #fff; border: 1px solid #cbd5e1; border-radius: 5px; padding: 30px; width: 200px; height: 280px; margin: 0 auto 30px auto; box-shadow: 3px 3px 15px rgba(0,0,0,0.1); position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; transition: 0.3s; transform: rotate(2deg); }
+.doc-paper:hover { transform: scale(1.05) rotate(0deg); }
+.doc-paper::before { content: ''; position: absolute; top: 15px; left: 15px; right: 15px; height: 2px; background: #e2e8f0; box-shadow: 0 5px 0 #e2e8f0, 0 10px 0 #e2e8f0; }
+.doc-icon { font-size: 4rem; color: #475569; margin-bottom: 15px; margin-top: 20px;}
+.doc-title { font-weight: 800; text-align: center; font-size: 1rem; color: #1e293b; text-transform: uppercase; }
+.doc-stamp { position: absolute; bottom: 20px; right: 20px; width: 60px; height: 60px; border: 3px solid #ef4444; border-radius: 50%; color: #ef4444; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 0.7rem; transform: rotate(-20deg); opacity: 0.3; }
+#reader { width: 100%; border-radius: 12px; overflow: hidden; margin-bottom: 15px; border: 2px solid #e2e8f0; }
+.invoice-container { display: flex; flex-wrap: wrap; gap: 20px; height: 100%; }
+.invoice-inputs { flex: 1; min-width: 300px; background: #f8fafc; padding: 20px; border-radius: 12px; overflow-y: auto; max-height: 80vh; }
+.invoice-preview-area { flex: 2; min-width: 400px; background: #525659; padding: 20px; border-radius: 12px; display: flex; justify-content: center; overflow-y: auto; max-height: 80vh; }
+.invoice-paper { width: 210mm; min-height: 297mm; background: white; padding: 10mm; box-shadow: 0 0 20px rgba(0,0,0,0.5); font-family: 'Arial', sans-serif; position: relative; color: #000; font-size: 12px; }
+.inv-header { display: flex; justify-content: space-between; border-bottom: 2px solid #000; padding-bottom: 10px; margin-bottom: 20px; }
+.inv-logo { font-size: 24px; font-weight: bold; color: #b91c1c; display: flex; align-items: center; gap: 10px; }
+.inv-title { text-align: right; } .inv-title h2 { margin: 0; font-size: 18px; font-weight: bold; }
+.inv-details { display: flex; justify-content: space-between; margin-bottom: 20px; }
+.inv-box { border: 1px solid #ccc; padding: 10px; width: 48%; border-radius: 4px; }
+.inv-box h5 { margin-top: 0; font-size: 14px; border-bottom: 1px solid #eee; padding-bottom: 5px; color: #666; }
+.inv-table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
+.inv-table th { background: #eee; border: 1px solid #000; padding: 5px; text-align: center; font-weight: bold; }
+.inv-table td { border: 1px solid #ccc; padding: 5px; }
+.inv-total-section { display: flex; justify-content: flex-end; }
+.inv-total-table { width: 300px; border-collapse: collapse; }
+.inv-total-table td { padding: 5px; border: 1px solid #ccc; font-weight: bold; }
+.inv-footer { position: absolute; bottom: 10mm; left: 10mm; right: 10mm; text-align: center; font-size: 10px; color: #999; border-top: 1px solid #eee; padding-top: 10px; }
+.inv-scenario-stamp { position: absolute; top: 150px; right: 50px; border: 3px solid #ef4444; color: #ef4444; padding: 5px 15px; font-weight: bold; font-size: 16px; transform: rotate(-15deg); opacity: 0.3; border-radius: 8px; }
+.tahakkuk-container { background-color: #fffbeb; border: 1px solid #f59e0b; padding: 20px; font-family: 'Courier New', monospace; width: 100%; max-width: 500px; margin: 20px auto; box-shadow: 5px 5px 15px rgba(0,0,0,0.1); }
+.thk-header { text-align: center; border-bottom: 2px dashed #000; padding-bottom: 10px; margin-bottom: 15px; }
+.thk-row { display: flex; justify-content: space-between; margin-bottom: 5px; font-size: 0.9rem; }
+.thk-total { border-top: 2px dashed #000; padding-top: 10px; margin-top: 10px; font-weight: bold; font-size: 1.1rem; }
+.recon-paper { width: 100%; background: #fff; padding: 40px; box-shadow: 0 5px 20px rgba(0,0,0,0.1); border-radius: 4px; font-family: 'Times New Roman', serif; line-height: 1.6; position: relative; }
+.recon-header { text-align: center; font-weight: bold; text-decoration: underline; margin-bottom: 30px; font-size: 1.4rem; }
+.recon-body { margin-bottom: 30px; text-align: justify; font-size: 1.1rem; }
+.recon-table { width: 100%; border: 1px solid #000; border-collapse: collapse; margin: 20px 0; }
+.recon-table th, .recon-table td { border: 1px solid #000; padding: 8px; text-align: center; }
+.recon-footer { display: flex; justify-content: space-between; margin-top: 50px; }
+.recon-sig { text-align: center; border-top: 1px solid #000; padding-top: 10px; width: 200px; }
+.recon-stamp { position: absolute; bottom: 40px; right: 60px; width: 100px; height: 100px; border: 4px double #1d4ed8; color: #1d4ed8; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; transform: rotate(-15deg); opacity: 0.7; font-size: 0.8rem; text-align: center; }
+.recipe-container { display: flex; gap: 20px; height: 100%; }
+.recipe-inputs { flex: 1; background: #f8fafc; padding: 20px; border-radius: 12px; overflow-y: auto; }
+.recipe-visual { flex: 1; background: white; padding: 20px; border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
+.recipe-list { list-style: none; padding: 0; margin: 10px 0; width: 100%; }
+.recipe-item { display: flex; justify-content: space-between; padding: 8px; border-bottom: 1px solid #eee; font-size: 0.9rem; }
+.recipe-chart { width: 200px; height: 200px; border-radius: 50%; background: conic-gradient(#e2e8f0 0% 100%); margin-bottom: 20px; transition: all 0.5s; border: 5px solid white; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+.recipe-result-box { background: #f0fdf4; border: 2px solid #22c55e; padding: 15px; border-radius: 10px; width: 100%; margin-top: 20px; }
+.iban-card { width: 350px; height: 200px; background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); border-radius: 15px; position: relative; color: white; box-shadow: 0 10px 25px rgba(0,0,0,0.3); padding: 20px; font-family: 'Share Tech Mono', monospace; transition: transform 0.3s; }
+.iban-card:hover { transform: scale(1.02); }
+.iban-chip { width: 45px; height: 35px; background: linear-gradient(135deg, #fbbf24 0%, #d97706 100%); border-radius: 5px; margin-bottom: 15px; position: relative; overflow: hidden; }
+.iban-chip::after { content: ''; position: absolute; top: 50%; left: 0; width: 100%; height: 1px; background: rgba(0,0,0,0.3); }
+.iban-bank { font-size: 1.2rem; font-weight: bold; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 5px; color: #60a5fa; }
+.iban-number { font-size: 1.1rem; letter-spacing: 2px; margin: 20px 0; text-shadow: 2px 2px 2px rgba(0,0,0,0.5); }
+.iban-holder { text-transform: uppercase; font-size: 0.9rem; color: #94a3b8; letter-spacing: 1px; }
+.iban-contactless { position: absolute; top: 20px; right: 20px; font-size: 2rem; opacity: 0.7; }
+.smm-paper { width: 210mm; height: 140mm; background: white; border: 1px solid #ccc; padding: 30px; font-family: 'Times New Roman', serif; position: relative; margin: 0 auto; box-shadow: 0 0 20px rgba(0,0,0,0.1); }
+.smm-header { text-align: center; border-bottom: 2px solid #000; padding-bottom: 10px; margin-bottom: 20px; }
+.smm-title { font-size: 1.5rem; font-weight: bold; letter-spacing: 2px; }
+.smm-info { display: flex; justify-content: space-between; margin-bottom: 20px; }
+.smm-box { width: 48%; border: 1px solid #999; padding: 10px; border-radius: 4px; font-size: 0.9rem; }
+.smm-table { width: 100%; border-collapse: collapse; margin-bottom: 15px; }
+.smm-table th, .smm-table td { border: 1px solid #000; padding: 6px; text-align: left; font-size: 0.9rem; }
+.smm-total { float: right; width: 250px; }
+.smm-total-row { display: flex; justify-content: space-between; border-bottom: 1px solid #ccc; padding: 3px 0; font-weight: bold; }
+/* GP STIL */
+.gp-paper { width: 210mm; height: 140mm; background: #fefce8; border: 1px solid #b45309; padding: 30px; font-family: 'Courier New', monospace; margin: 0 auto; position: relative; box-shadow: 5px 5px 15px rgba(0,0,0,0.1); color: #451a03; }
+.gp-header { text-align: center; border-bottom: 2px double #b45309; padding-bottom: 10px; margin-bottom: 20px; }
+.gp-title { font-size: 1.8rem; font-weight: 900; letter-spacing: 3px; color: #92400e; }
+.gp-row { display: flex; margin-bottom: 8px; border-bottom: 1px dotted #d97706; padding-bottom: 2px; }
+.gp-label { font-weight: bold; width: 150px; }
+.gp-val { flex: 1; font-weight: 600; }
+.gp-table { width: 100%; margin-top: 20px; border: 1px solid #b45309; }
+.gp-table th, .gp-table td { border: 1px solid #b45309; padding: 5px; text-align: center; }
+.gp-total-box { float: right; width: 200px; margin-top: 15px; border: 2px solid #b45309; padding: 10px; background: #fff; }
+/* RGB GÖKKUŞAĞI EFEKTİ */
+.rgb-credits {
+    font-size: 1.8rem; /* Yazı Büyüklüğü: Bayağı büyük */
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    cursor: pointer;
+    background: linear-gradient(45deg, #ff0000, #ff7300, #fffb00, #48ff00, #00ffd5, #002bff, #7a00ff, #ff00c8, #ff0000);
+    background-size: 400%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: rainbow-flow 20s linear infinite; /* Renkler aksın */
+    transition: transform 0.3s ease;
+    text-shadow: 0 0 10px rgba(255,255,255,0.1);
+}
+
+.rgb-credits:hover {
+    transform: scale(1.1); /* Üzerine gelince hafif büyüsün */
+    text-shadow: 0 0 20px rgba(255,255,255,0.4);
+}
+
+@keyframes rainbow-flow {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 400% 50%; }
+}
+
+/* Badge Stili (Sağ taraftaki kutu için) */
+.glass-badge {
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid #e2e8f0;
+    border-radius: 50px;
+    padding: 10px 20px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    display: flex;
+    align-items: center;
+}
+
+.star-slide-text {
+    font-size: 1.8rem; /* Boyutu bir tık çektik aşağı, tam kararında */
+    font-weight: 900;
+    
+    /* Siyah yazının üstünden geçen o kayan yıldız parlaması */
+    background: linear-gradient(120deg, #050505 35%, #ffffff 50%, #050505 65%);
+    background-size: 200% auto;
+    color: transparent;
+    -webkit-background-clip: text;
+    background-clip: text;
+    
+    /* Parlamanın soldan sağa akması için animasyon */
+    animation: yildiz-kaymasi 2.5s linear infinite;
+}
+
+/* Işığın yazının üstünde kayıp gitme efekti */
+@keyframes yildiz-kaymasi {
+    0% { background-position: 200% center; }
+    100% { background-position: -200% center; }
+}
+
+/* NOT: .star-sparkle ve ona bağlı tüm keyframe'ler silindi. */
+.green-star-slide {
+    font-size: 1.2rem; /* İstediğin ebat, ne eksik ne fazla */
+    font-weight: bold; /* İsmin ağırlığı hissedilsin */
+    
+    /* Yeşilin üstünden kayıp giden beyaz yıldız parlaması */
+    background: linear-gradient(120deg, green 35%, #ffffff 50%, green 65%);
+    background-size: 200% auto;
+    color: transparent;
+    -webkit-background-clip: text;
+    background-clip: text;
+    
+    /* Az önceki animasyonu kullanıyoruz, senkronize akarlar */
+    animation: yildiz-kaymasi 2.5s linear infinite; 
+}
+
+/* Eğer az önceki kodda bu kısmı eklediysen bir daha yazmana gerek yok kanka, 
+   ama bulunsun diye tekrar bırakıyorum: */
+@keyframes yildiz-kaymasi {
+    0% { background-position: 200% center; }
+    100% { background-position: -200% center; }
+}
+
+/* İbrahim Halil'in mavi kayan yıldız efekti */
+.blue-star-slide {
+    font-size: 1.2rem;
+    font-weight: bold;
+    background: linear-gradient(120deg, blue 35%, #ffffff 50%, blue 65%);
+    background-size: 200% auto;
+    color: transparent;
+    -webkit-background-clip: text;
+    background-clip: text;
+    animation: yildiz-kaymasi 2.5s linear infinite; 
+}
+
+/* Asilkan'ın kırmızı kayan yıldız efekti */
+.red-star-slide {
+    font-size: 1.2rem; /* Senin istediğin boyut */
+    font-weight: bold; /* Kapı gibi kalın */
+    
+    /* Kırmızının üstünden akan bembeyaz yıldız ışığı */
+    background: linear-gradient(120deg, red 35%, #ffffff 50%, red 65%);
+    background-size: 200% auto;
+    color: transparent;
+    -webkit-background-clip: text;
+    background-clip: text;
+    
+    /* Senkronize yıldız kayması */
+    animation: yildiz-kaymasi 2.5s linear infinite; 
+}
+
+</style>
+</head>
+<div class="game-overlay" id="creditsModal">
+    <div class="game-window" style="max-width: 600px; text-align: center; border-top: 5px solid #6366f1;">
+        <i class="fa-solid fa-xmark game-close-btn" onclick="closeGame('creditsModal')"></i>
+        
+        <h3 class="mb-4" style="font-weight: 900; letter-spacing: 1px; color: #1e293b;">
+            <i class="fa-solid fa-users-viewfinder text-primary me-2"></i>PROJE EKİBİ
+        </h3>
+
+        <div class="mb-4 py-3" style="background: #f1f5f9; border-radius: 12px; border: 2px solid #cbd5e1; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);">
+            <div style="font-family: 'Share Tech Mono', monospace; color: #475569; font-size: 1rem; margin-bottom: 5px;">
+                <i class="fa-solid fa-chess-king me-2 text-warning"></i>PROJE YÜRÜTÜCÜSÜ <i class="fa-solid fa-chess-king me-2 text-warning"></i>
+            </div>
+            <div style="font-size: 1.5rem; color: #0f172a;">
+                <span class="star-slide-text">Doç. Dr. DURSUN KELEŞ</span>
+            </div>
+        </div>
+        <div style="background: #f8fafc; padding: 20px; border-radius: 12px; border: 1px solid #e2e8f0; font-size: 0.95rem; line-height: 1.6; color: #334155;">
+            <p class="mb-4">Bu proje sadece kodlardan ve tasarımlardan ibaret değil; ardında uykusuz geceler, bitmek bilmeyen bir sabır ve sarsılmaz bir dostluk var. Her adımında yüreğimizi koyduğumuz bu yolculukta, bu hayali gerçeğe dönüştüren ekip:</p>
+            
+            <div class="py-3" style="background: white; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.05);">
+                <div class="mb-3">
+                    <small class="text-muted d-block font-monospace" style="font-size:0.7rem;">PROJE KOORDİNATÖRÜ & GENEL GELİŞTİRİCİ</small>
+                    <span class="red-star-slide">Psikolog Asilkan ÇELİK</span>
+                </div>
+                <div class="mb-3">
+                    <small class="text-muted d-block font-monospace" style="font-size:0.7rem;">FRONTEND DEVELOPER</small>
+                    <span class="blue-star-slide">İbrahim Halil GÜNEŞ</span>
+                </div>
+                <div>
+                    <small class="text-muted d-block font-monospace" style="font-size:0.7rem;">BACKEND DEVELOPER & SOFTWARE ENGINEER</small>
+                    <span class="green-star-slide">Yusuf Alper SARITAŞ</span>
+                </div>
+            </div>
+
+            <hr style="margin: 25px 0; border-color: #cbd5e1;">
+
+            <h5 class="mb-3" style="color: #6366f1; font-weight: 800;">ÖZEL TEŞEKKÜR</h5>
+            <p style="font-style: italic;">
+                "Projenin her zorlu aşamasında yanımda duran, teknik desteğiyle bu işi ayağa kaldıran, sadece bir iş ortağı değil; arkadaşım, dostum, kardeşim <span class="green-star-slide">Yusuf Alper SARITAŞ</span>'a her şey için minnettarım. Senin emeğin ve kardeşliğin bu projenin en sağlam temelidir. İyi ki varsın."
+            </p>
+        </div>
+
+        <button class="btn btn-dark w-100 mt-4 py-2 fw-bold" onclick="closeGame('creditsModal')">KAPAT</button>
+    </div>
+</div>
+<body>
+<div class="game-overlay" id="academicExamModal"><div class="game-window" style="max-width: 800px; background: #0f172a; color: white; border: 3px solid #6366f1;"><i class="fa-solid fa-xmark game-close-btn" onclick="closeGame('academicExamModal')" style="color:white;"></i><div class="text-center mb-4"><h3 id="examSubjectTitle" style="color:#6366f1; font-weight:900; letter-spacing: 2px;">SINAV BAŞLIĞI</h3><small class="text-muted">AKADEMİK ZORLUK SEVİYESİ: PROFESÖR</small></div><div class="row mb-4"><div class="col-6"><div class="p-3 rounded border border-secondary bg-dark"><i class="fa-solid fa-clock text-warning me-2"></i> Süre: <span id="examTimer">60</span> dk</div></div><div class="col-6 text-end"><div class="p-3 rounded border border-secondary bg-dark">Soru: <span id="examProgress">1</span> / 50</div></div></div><div id="examQuestionBox" style="background: #1e293b; padding: 25px; border-radius: 15px; border: 1px solid #334155; font-size: 1.1rem; min-height: 150px; margin-bottom: 20px;">Soru yükleniyor...</div><div class="row g-3" id="examOptionsArea"></div><div id="examFeedbackArea" class="mt-3 text-center fw-bold" style="height: 30px;"></div></div></div>
+<div class="game-overlay" id="tdhpGameModal"><div class="game-window"><i class="fa-solid fa-xmark game-close-btn" onclick="closeGame('tdhpGameModal')"></i><h3 class="text-center mb-4" style="color:#ef4444; font-weight:800;">🧠 TDHP EZBERLETİCİ (ULTRA MOD)</h3><div class="score-board"><span><i class="fa-solid fa-trophy text-warning"></i> Puan: <span id="tdhpScore">0</span></span><span><i class="fa-solid fa-fire text-danger"></i> Combo: x<span id="tdhpCombo">1</span></span><span><i class="fa-solid fa-clock text-primary"></i> Süre: <span id="tdhpTime">60</span>sn</span></div><div id="tdhpGameArea"><div class="question-box" id="tdhpQuestion">Soru Yükleniyor...</div><div class="options-grid" id="tdhpOptions"></div></div><div id="tdhpGameOver" style="display:none; text-align:center;"><h2 class="mb-3">OYUN BİTTİ!</h2><h1 class="display-1 fw-bold text-primary" id="finalScore">0</h1><button class="btn btn-lg btn-success mt-3" onclick="startTDHPGame()">Tekrar Oyna</button></div></div></div>
+<div class="game-overlay" id="examGameModal"><div class="game-window"><i class="fa-solid fa-xmark game-close-btn" onclick="closeGame('examGameModal')"></i><h3 class="text-center mb-4" style="color:#ef4444; font-weight:800;">📝 ZORLU MUHASEBE SINAVI</h3><div class="score-board"><span>Soru: <span id="examQNum">1</span>/5</span><span>Doğru: <span id="examCorrect">0</span></span><span>Yanlış: <span id="examWrong">0</span></span></div><div id="examGameArea"><div class="scenario-box"><i class="fa-solid fa-circle-exclamation me-2"></i> SENARYO:<br><span id="examScenarioText">...</span></div><div class="alert alert-info py-2"><small>İpucu: Sadece ana hesapları seçmeniz yeterlidir. KDV oranlarını dikkate alın.</small></div><div class="row"><div class="col-md-6 border-end"><h6 class="text-center text-danger">BORÇLU HESAPLAR</h6><div class="mb-2"><select id="examDrAcc1" class="form-select mb-1 game-select"></select></div><div class="mb-2"><select id="examDrAcc2" class="form-select mb-1 game-select"></select></div></div><div class="col-md-6"><h6 class="text-center text-success">ALACAKLI HESAPLAR</h6><div class="mb-2"><select id="examCrAcc1" class="form-select mb-1 game-select"></select></div><div class="mb-2"><select id="examCrAcc2" class="form-select mb-1 game-select"></select></div></div></div><button class="btn btn-primary w-100 mt-4 py-3 fw-bold" onclick="checkExamAnswer()">KAYDI ONAYLA VE KONTROL ET</button><div id="examFeedback" class="mt-3 text-center fw-bold"></div></div><div id="examGameOver" style="display:none; text-align:center;"><h2>SINAV TAMAMLANDI</h2><div id="examReport" class="mt-3"></div><button class="btn btn-primary mt-3" onclick="startExamGame()">Yeni Sınav Başlat</button></div></div></div>
+<div class="game-overlay" id="gradeModal"><div class="game-window" style="max-width:500px; text-align:center;"><i class="fa-solid fa-xmark game-close-btn" onclick="closeGame('gradeModal')"></i><h3 class="text-center mb-4" style="color:#4f46e5; font-weight:800;">🎓 VİZE / FİNAL HESAPLA</h3><div class="mb-3"><label class="form-label">VİZE NOTU (%40)</label><input type="number" id="gradeMid" class="form-control form-control-lg text-center" placeholder="0" oninput="calcGrade()"></div><div class="mb-3"><label class="form-label">FİNAL NOTU (%60)</label><input type="number" id="gradeFin" class="form-control form-control-lg text-center" placeholder="Henüz girilmedi..." oninput="calcGrade()"></div><hr><div id="gradeResult" class="alert alert-secondary fw-bold">Sonuç bekleniyor...</div></div></div>
+<div class="game-overlay" id="ibanModal"><div class="game-window" style="max-width:700px;"><i class="fa-solid fa-xmark game-close-btn" onclick="closeGame('ibanModal')"></i><h3 class="text-center mb-4" style="color:#3b82f6;">💳 DİJİTAL IBAN KARTI</h3><div class="row"><div class="col-md-5"><div class="mb-3"><label>Banka Adı</label><input type="text" id="ibanBank" class="form-control" oninput="updCard()" placeholder="BANKA ADINI YAZIN"></div><div class="mb-3"><label>Ad Soyad</label><input type="text" id="ibanHolderInput" class="form-control" oninput="updCard()" placeholder="AD SOYAD"></div><div class="mb-3"><label>IBAN</label><input type="text" id="ibanNoInput" class="form-control" oninput="updCard()" placeholder="TR00 0000 0000 0000 0000 0000 00"></div><button class="btn btn-primary w-100 mt-3" onclick="downloadIBAN()"><i class="fa-solid fa-download"></i> KARTI JPG İNDİR</button></div><div class="col-md-7 d-flex justify-content-center align-items-center"><div id="digitalCard" class="iban-card"><div class="iban-contactless"><i class="fa-solid fa-wifi"></i></div><div class="iban-bank" id="cardBank">BANKA ADI</div><div class="iban-chip"></div><div class="iban-number" id="cardNumber">TR00 0000 0000 0000 0000 0000 00</div><div class="iban-holder" id="cardHolder">AD SOYAD</div></div></div></div></div></div>
+<div class="game-overlay" id="auditGameModal"><div class="game-window"><i class="fa-solid fa-xmark game-close-btn" onclick="closeGame('auditGameModal')"></i><h3 class="text-center mb-4" style="color:#ef4444; font-weight:800;">🕵️ MÜFETTİŞ GADGET: HATA BULMACA</h3><p class="text-center text-muted">Aşağıdaki fiş muhasebe mantığına aykırı! Hatayı bul ve düzelt.</p><div class="audit-ticket" id="auditTicket"></div><div id="auditResult" class="alert alert-warning text-center fw-bold" style="display:none;"></div><div class="d-flex justify-content-center gap-3"><button class="btn btn-danger btn-lg" onclick="auditAction('reject')"><i class="fa-solid fa-xmark"></i> BU FİŞ HATALI!</button><button class="btn btn-success btn-lg" onclick="auditAction('approve')"><i class="fa-solid fa-check"></i> BU FİŞ DOĞRU</button></div><div class="text-center mt-3"><button class="btn btn-sm btn-outline-secondary" onclick="nextAudit()">Sonraki Dosya</button></div></div></div>
+<div class="game-overlay" id="tetrisGameModal"><div class="game-window"><i class="fa-solid fa-xmark game-close-btn" onclick="closeGame('tetrisGameModal')"></i><h3 class="text-center" style="color:#ef4444; font-weight:800;">🧱 BİLANÇO TETRİSİ</h3><p class="text-center">Gelen hesap kodu AKTİF (Varlık) mı, PASİF (Kaynak) mı? Hızlı ol!</p><div class="text-center my-4"><div id="tetrisBlock" class="tetris-block">100 KASA</div></div><div class="tetris-area"><div class="tetris-zone" onclick="checkTetris('aktif')" style="border-color:#3b82f6; color:#3b82f6;">SOL TARAFA AT<br>(AKTİF)</div><div class="tetris-zone" onclick="checkTetris('pasif')" style="border-color:#ef4444; color:#ef4444;">SAĞ TARAFA AT<br>(PASİF)</div></div><div class="text-center mt-3 fw-bold" id="tetrisScore">Skor: 0</div></div></div>
+<div class="game-overlay" id="factoryGameModal"><div class="game-window"><i class="fa-solid fa-xmark game-close-btn" onclick="closeGame('factoryGameModal')"></i><h3 class="text-center mb-4" style="color:#ef4444; font-weight:800;">🏭 FABRİKA TYCOON: MALİYET</h3><div class="alert alert-secondary">Fabrikanın durumu: <strong id="factoryStatus">Üretim Bekleniyor...</strong></div><div class="factory-stage"><div class="stage-line"><div class="stage-progress" id="factoryProgress"></div></div><div class="stage-node active" id="node150">150</div><div class="stage-node" id="node710">710</div><div class="stage-node" id="node151">151</div><div class="stage-node" id="node152">152</div></div><div class="row g-3"><div class="col-3"><button class="btn btn-outline-primary w-100 py-3" onclick="factoryStep(1)">1. Hammadde Al</button></div><div class="col-3"><button class="btn btn-outline-warning w-100 py-3" onclick="factoryStep(2)">2. Üretime Ver</button></div><div class="col-3"><button class="btn btn-outline-info w-100 py-3" onclick="factoryStep(3)">3. Banttan Çıkar</button></div><div class="col-3"><button class="btn btn-outline-success w-100 py-3" onclick="factoryStep(4)">4. Depoya At</button></div></div><div id="factoryLog" class="mt-3 small text-muted font-monospace"></div></div></div>
+<div class="game-overlay" id="flashcardGameModal"><div class="game-window" style="max-width: 600px;"><i class="fa-solid fa-xmark game-close-btn" onclick="closeGame('flashcardGameModal')"></i><h3 class="text-center mb-4" style="color:#8b5cf6; font-weight:800;">🃏 MUHASEBE KARTLARI</h3><div class="d-flex justify-content-center gap-2 mb-4"><button class="btn btn-outline-primary btn-sm active" id="btnMode1" onclick="setFlashcardMode(1)">1. Kod -> Ad</button><button class="btn btn-outline-primary btn-sm" id="btnMode2" onclick="setFlashcardMode(2)">2. Ad -> Kod</button><button class="btn btn-outline-danger btn-sm" id="btnMode3" onclick="setFlashcardMode(3)">3. KARIŞIK</button></div><div class="card-scene" onclick="flipFlashcard()"><div id="theFlashcard" class="card-object"><div class="card-face card-front"><small style="opacity:0.8; font-weight:bold;">SORU</small><h1 id="flashcardQuestion" style="font-size: 3rem; font-weight: 800; text-align: center; margin-top: 10px;">...</h1><p class="mt-3"><i class="fa-solid fa-arrow-rotate-right"></i> Çevir</p></div><div class="card-face card-back"><small style="color:#64748b; font-weight:bold;">CEVAP</small><h2 id="flashcardAnswer" style="font-weight: 800; text-align: center; margin-top: 10px;">...</h2></div></div></div><button class="btn btn-dark w-100 mt-3 py-3 fw-bold" onclick="nextFlashcard()">SIRADAKİ KART <i class="fa-solid fa-arrow-right ms-2"></i></button></div></div>
+<div class="game-overlay" id="docMatchGameModal"><div class="game-window" style="max-width: 650px;"><i class="fa-solid fa-xmark game-close-btn" onclick="closeGame('docMatchGameModal')"></i><h3 class="text-center mb-4" style="color:#0ea5e9; font-weight:800;">📂 BELGE AVCISI</h3><div class="score-board"><span><i class="fa-solid fa-star text-warning"></i> Skor: <span id="docScore">0</span></span><span><i class="fa-solid fa-bolt text-danger"></i> Kalan: <span id="docRemaining">5</span></span></div><div class="text-center" id="docGameArea"><div class="doc-paper"><div class="doc-icon"><i id="docIcon" class="fa-solid fa-file-invoice"></i></div><div class="doc-title" id="docTitle">Elektrik Faturası</div><div class="doc-stamp">ONAY</div></div><h5 class="mb-3">Bu belge hangi hesabı ilgilendirir?</h5><div class="options-grid" id="docOptions"></div><div id="docFeedback" class="mt-3 fw-bold"></div></div><div id="docGameOver" style="display:none; text-align:center;"><h2>GÖREV TAMAMLANDI!</h2><h1 class="display-1 fw-bold text-info" id="docFinalScore">0</h1><button class="btn btn-lg btn-primary mt-3" onclick="startDocMatchGame()">Yeni Görev Başlat</button></div></div></div>
+<div class="game-overlay" id="uniGameModal"><div class="game-window"><i class="fa-solid fa-xmark game-close-btn" onclick="closeGame('uniGameModal')"></i><h3 class="text-center mb-4" style="color:#7e22ce; font-weight:800;">🎓 DÖNEM SONU MARATONU (LİSANS)</h3><div class="score-board"><span>Soru: <span id="uniQNum">1</span>/4</span><span>Doğru: <span id="uniCorrect">0</span></span></div><div id="uniGameArea"><div class="scenario-box" style="background:#f3e8ff; border-color:#9333ea; color:#581c87;"><i class="fa-solid fa-calendar-days me-2"></i> 31 ARALIK İŞLEMİ:<br><span id="uniScenarioText">...</span></div><div class="alert alert-warning py-2"><small>⚠️ Dikkat: Dönem sonu envanter, amortisman ve tahakkuk kayıtlarıdır.</small></div><div class="row"><div class="col-md-6 border-end"><h6 class="text-center text-danger">BORÇLU</h6><div class="mb-2"><select id="uniDrAcc" class="form-select mb-1 game-select"></select></div></div><div class="col-md-6"><h6 class="text-center text-success">ALACAKLI</h6><div class="mb-2"><select id="uniCrAcc" class="form-select mb-1 game-select"></select></div></div></div><button class="btn btn-primary w-100 mt-4 py-3 fw-bold" style="background:#7e22ce;" onclick="checkUniAnswer()">KAYDI TAMAMLA</button><div id="uniFeedback" class="mt-3 text-center fw-bold"></div></div><div id="uniGameOver" style="display:none; text-align:center;"><h2>MARATON BİTTİ!</h2><div id="uniReport" class="mt-3"></div><button class="btn btn-primary mt-3" onclick="startUniGame()">Tekrar Dene</button></div></div></div>
+<div class="game-overlay" id="vatWizardModal"><div class="game-window" style="max-width:600px;"><i class="fa-solid fa-xmark game-close-btn" onclick="closeGame('vatWizardModal')"></i><h3 class="text-center mb-4" style="color:#ef4444; font-weight:800;">🔮 KDV MATRAH SİHİRBAZI</h3><div class="mb-3"><label class="form-label">KDV DAHİL TOPLAM TUTAR</label><input type="number" id="vatTotal" class="form-control form-control-lg" placeholder="Örn: 12000"></div><div class="row g-3 mb-3"><div class="col-6"><label class="form-label">KDV ORANI</label><select id="vatRate" class="form-select"><option value="0.20">%20</option><option value="0.10">%10</option><option value="0.01">%1</option></select></div><div class="col-6"><label class="form-label">TEVKİFAT?</label><select id="vatTevkifat" class="form-select"><option value="0">Yok</option><option value="0.5">5/10 (Yarım)</option><option value="0.7">7/10</option><option value="0.9">9/10</option></select></div></div><button class="btn btn-primary w-100 py-3 mb-3" onclick="calcVAT()">HESAPLA VE FİŞ OLUŞTUR</button><div class="card bg-light p-3" id="vatResult">Sonuçlar burada görünecek...</div></div></div>
+<div class="game-overlay" id="qrModal"><div class="game-window" style="max-width:500px;"><i class="fa-solid fa-xmark game-close-btn" onclick="closeGame('qrModal')"></i><h3 class="text-center mb-4">📷 QR OKUYUCU</h3><div id="reader"></div><input type="text" id="qrResult" class="form-control mb-3" readonly placeholder="Sonuç burada..."><button class="btn btn-success w-100" onclick="useQRResult()">KODU KULLAN</button></div></div>
+<div class="game-overlay" id="eInvoiceModal"><div class="game-window" style="width: 95%; max-width: 1200px; height: 90vh; display:flex; flex-direction:column;"><div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;"><h3 class="m-0 text-primary"><i class="fa-solid fa-file-invoice me-2"></i>E-FATURA OLUŞTURUCU (PRO)</h3><i class="fa-solid fa-xmark game-close-btn" style="position:static;" onclick="closeGame('eInvoiceModal')"></i></div><div class="invoice-container"><div class="invoice-inputs"><h5><i class="fa-solid fa-pen-to-square"></i> Bilgileri Gir</h5><hr><div class="mb-3"><label class="form-label">Senaryo</label><select class="form-select" id="invScenario" oninput="updInv()"><option>TEMEL FATURA</option><option>TİCARİ FATURA</option></select></div><div class="mb-3"><label class="form-label">Fatura Tipi</label><select class="form-select" id="invType" oninput="updInv()"><option>SATIŞ</option><option>İADE</option></select></div><div class="mb-3"><label class="form-label">Fatura Tarihi</label><input type="date" class="form-control" id="invDate" oninput="updInv()"></div><hr><h6>GÖNDERİCİ BİLGİLERİ</h6><div class="mb-2"><input type="text" class="form-control" id="invSenderName" placeholder="Firma Ünvanı" oninput="updInv()"></div><div class="mb-2"><input type="text" class="form-control" id="invSenderTax" placeholder="VKN / TCKN" oninput="updInv()"></div><div class="mb-2"><textarea class="form-control" id="invSenderAddr" placeholder="Adres" oninput="updInv()"></textarea></div><hr><h6>ALICI BİLGİLERİ</h6><div class="mb-2"><input type="text" class="form-control" id="invReceiverName" placeholder="Alıcı Ünvanı" oninput="updInv()"></div><div class="mb-2"><input type="text" class="form-control" id="invReceiverTax" placeholder="VKN / TCKN" oninput="updInv()"></div><div class="mb-2"><textarea class="form-control" id="invReceiverAddr" placeholder="Adres" oninput="updInv()"></textarea></div><hr><h6>MAL / HİZMET</h6><div class="mb-2"><input type="text" class="form-control" id="invProdName" placeholder="Ürün Adı" oninput="updInv()"></div><div class="row g-2"><div class="col-4"><input type="number" class="form-control" id="invQty" placeholder="Miktar" value="1" oninput="updInv()"></div><div class="col-4"><input type="number" class="form-control" id="invPrice" placeholder="Birim Fiyat" oninput="updInv()"></div><div class="col-4"><select class="form-select" id="invVatRate" oninput="updInv()"><option value="0.20">%20</option><option value="0.10">%10</option><option value="0.01">%1</option></select></div></div><button class="btn btn-success w-100 mt-3" onclick="printInvoice()"><i class="fa-solid fa-print"></i> YAZDIR / PDF</button></div><div class="invoice-preview-area"><div class="invoice-paper" id="invoicePaper"><div class="inv-scenario-stamp" id="prevScenario">TEMEL FATURA</div><div class="inv-header"><div class="inv-logo"><i class="fa-solid fa-cube"></i> <span id="prevSenderName">GÖNDERİCİ FİRMA</span></div><div class="inv-title"><h2>E-FATURA</h2><small id="prevType">SATIŞ</small></div></div><div class="inv-details"><div class="inv-box"><h5>GÖNDERİCİ</h5><div id="prevSenderInfo">...</div></div><div class="inv-box"><h5>ALICI</h5><div id="prevReceiverInfo">...</div></div></div><div style="text-align:right; margin-bottom:10px;"><b>Tarih:</b> <span id="prevDate">...</span> <br> <b>ETTN:</b> <span id="prevEttn">...</span></div><table class="inv-table"><thead><tr><th>Sıra</th><th>Mal/Hizmet</th><th>Miktar</th><th>Birim Fiyat</th><th>KDV</th><th>Tutar</th></tr></thead><tbody><tr><td>1</td><td id="prevProdName">...</td><td id="prevQty">...</td><td id="prevPrice">...</td><td id="prevVatRate">...</td><td id="prevRowTotal">...</td></tr></tbody></table><div class="inv-total-section"><table class="inv-total-table"><tr><td>Ara Toplam</td><td style="text-align:right" id="prevSubTotal">0.00 ₺</td></tr><tr><td>Toplam KDV</td><td style="text-align:right" id="prevVatTotal">0.00 ₺</td></tr><tr style="background:#eee;"><td>GENEL TOPLAM</td><td style="text-align:right" id="prevGrandTotal">0.00 ₺</td></tr></table></div><div class="inv-footer">Bu belge 5070 sayılı kanun hükümlerine uygun olarak e-imza ile imzalanmıştır.</div></div></div></div></div></div>
+<div class="game-overlay" id="vatReturnModal"><div class="game-window" style="max-width:600px;"><i class="fa-solid fa-xmark game-close-btn" onclick="closeGame('vatReturnModal')"></i><h3 class="text-center mb-4" style="color:#f59e0b; font-weight:800;">📜 E-BEYANNAME (KDV TAHAKKUK)</h3><div class="row g-3 mb-4"><div class="col-4"><label class="form-label">HESAPLANAN (391)</label><input type="number" id="vr391" class="form-control" placeholder="0"></div><div class="col-4"><label class="form-label">İNDİRİLECEK (191)</label><input type="number" id="vr191" class="form-control" placeholder="0"></div><div class="col-4"><label class="form-label">ÖNCEKİ DEVREDEN</label><input type="number" id="vr190prev" class="form-control" placeholder="0"></div></div><button class="btn btn-warning w-100 mb-4 fw-bold text-white" onclick="calcVatReturn()">BEYANNAMEYİ OLUŞTUR</button><div id="vatReturnArea" style="display:none;"><div class="tahakkuk-container"><div class="thk-header"><h5>T.C. HAZİNE VE MALİYE BAKANLIĞI</h5><h6>TAHAKKUK FİŞİ</h6></div><div class="thk-row"><span>VERGİ TÜRÜ:</span><span>0015 - KDV</span></div><div class="thk-row"><span>DÖNEM:</span><span>KASIM 2025</span></div><div class="thk-row"><span>VADE:</span><span>26.12.2025</span></div><hr><div class="thk-row"><span>Matrah (391):</span><span id="disp391">0.00</span></div><div class="thk-row"><span>İndirimler (191+Dev):</span><span id="dispInd">0.00</span></div><div class="thk-total" id="thkResult">ÖDENECEK: 0.00 TL</div></div></div></div></div>
+<div class="game-overlay" id="eReconModal"><div class="game-window" style="width: 95%; max-width: 1000px; height: 85vh;"><div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;"><h3 class="m-0 text-primary"><i class="fa-solid fa-handshake me-2"></i>E-MUTABAKAT SİSTEMİ</h3><i class="fa-solid fa-xmark game-close-btn" style="position:static;" onclick="closeGame('eReconModal')"></i></div><div class="row h-100"><div class="col-md-4" style="border-right:1px solid #eee; overflow-y:auto;"><div class="mb-3"><label class="form-label">Tarih</label><input type="date" id="recDate" class="form-control" oninput="updRecon()"></div><div class="mb-3"><label class="form-label">Sayın (Muhatap Firma)</label><input type="text" id="recReceiver" class="form-control" placeholder="Alıcı Firma A.Ş." oninput="updRecon()"></div><div class="mb-3"><label class="form-label">Bakiyemiz (TL)</label><input type="number" id="recAmount" class="form-control" placeholder="15000.00" oninput="updRecon()"></div><div class="mb-3"><label class="form-label">Yön</label><select id="recType" class="form-select" oninput="updRecon()"><option value="Alacak">Biz Alacaklıyız (Borçlusunuz)</option><option value="Borç">Biz Borçluyuz (Alacaklısınız)</option></select></div><button class="btn btn-danger w-100 mt-3" onclick="printRecon()"><i class="fa-solid fa-file-pdf"></i> PDF İNDİR</button></div><div class="col-md-8 d-flex justify-content-center align-items-start bg-secondary p-4" style="overflow-y:auto;"><div class="recon-paper"><div class="recon-stamp">MUTABIKIZ</div><div class="recon-header">MUTABAKAT MEKTUBU</div><div class="recon-body"><p>Sayın <b><span id="prevRecName">...</span></b>,</p><p>Şirketimiz kayıtlarına göre <b><span id="prevRecDate">...</span></b> tarihi itibariyle firmanızdan <b><span id="prevRecAmount">...</span> TL</b> <span id="prevRecType">...</span> bakiyemiz bulunmaktadır.</p><p>Mutabık olup olmadığınızı aşağıdaki alana işaretleyerek tarafımıza bildirmenizi rica ederiz.</p></div><table class="recon-table"><tr><th>Tarih</th><th>Tutar</th><th>Döviz</th></tr><tr><td id="prevRecDateTable">...</td><td id="prevRecAmountTable">...</td><td>TL</td></tr></table><div class="recon-footer"><div class="recon-sig">Kaşe / İmza<br>GÖNDEREN</div><div class="recon-sig">Kaşe / İmza<br>ALICI (ONAY)</div></div></div></div></div></div></div>
+<div class="game-overlay" id="amortizationModal"><div class="game-window" style="max-width:900px;"><i class="fa-solid fa-xmark game-close-btn" onclick="closeGame('amortizationModal')"></i><h3 class="text-center mb-4 text-success"><i class="fa-solid fa-calculator me-2"></i>DEMİRBAŞ & AMORTİSMAN</h3><div class="row g-3 mb-4"><div class="col-md-4"><label class="form-label">Demirbaş Adı</label><input type="text" id="amoName" class="form-control" placeholder="Örn: Bilgisayar"></div><div class="col-md-3"><label class="form-label">Alış Tutarı (TL)</label><input type="number" id="amoCost" class="form-control" placeholder="50000"></div><div class="col-md-2"><label class="form-label">Ömür (Yıl)</label><input type="number" id="amoLife" class="form-control" placeholder="5"></div><div class="col-md-3 d-flex align-items-end"><button class="btn btn-success w-100 fw-bold" onclick="calcAmortization()">HESAPLA</button></div></div><div id="amoResult" style="display:none;"><div class="row"><div class="col-md-6"><h5 class="text-center text-primary border-bottom pb-2">NORMAL YÖNTEM</h5><div class="table-responsive"><table class="table table-striped table-bordered table-sm text-center"><thead><tr><th>Yıl</th><th>Gider (TL)</th><th>Birikmiş (TL)</th><th>Net Değer (TL)</th></tr></thead><tbody id="amoTableNormal"></tbody></table></div></div><div class="col-md-6"><h5 class="text-center text-danger border-bottom pb-2">AZALAN BAKİYELER (Hızlandırılmış)</h5><div class="table-responsive"><table class="table table-striped table-bordered table-sm text-center"><thead><tr><th>Yıl</th><th>Gider (TL)</th><th>Birikmiş (TL)</th><th>Net Değer (TL)</th></tr></thead><tbody id="amoTableDeclining"></tbody></table></div></div></div></div></div></div>
+<div class="game-overlay" id="costModal"><div class="game-window" style="width: 95%; max-width: 1000px; height: 85vh; display:flex; flex-direction:column;"><div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;"><h3 class="m-0 text-warning"><i class="fa-solid fa-utensils me-2"></i>MALİYET REÇETESİ (PRO)</h3><i class="fa-solid fa-xmark game-close-btn" style="position:static;" onclick="closeGame('costModal')"></i></div><div class="recipe-container"><div class="recipe-inputs"><h5>Malzeme / Gider Ekle</h5><hr><div class="row g-2 mb-3"><div class="col-6"><input type="text" id="matName" class="form-control" placeholder="Adı (Un, İşçilik...)"></div><div class="col-4"><input type="number" id="matCost" class="form-control" placeholder="Tutar (TL)"></div><div class="col-2"><button class="btn btn-primary w-100" onclick="addIngredient()"><i class="fa-solid fa-plus"></i></button></div></div><ul id="recipeList" class="recipe-list"></ul></div><div class="recipe-visual"><h5>Maliyet Analizi</h5><div id="costChart" class="recipe-chart"></div><div class="recipe-result-box"><h4 class="mb-3">Toplam Maliyet: <span id="totalCostDisplay">0.00</span> TL</h4><div class="input-group mb-3"><span class="input-group-text">Kâr Oranı %</span><input type="number" id="profitRate" class="form-control" value="20" oninput="updateRecipeUI()"></div><h3 class="text-success fw-bold">Satış Fiyatı: <span id="salePriceDisplay">0.00</span> TL</h3></div></div></div></div></div>
+<div class="game-overlay" id="smmModal"><div class="game-window" style="width: 95%; max-width: 1000px; height: 90vh;"><div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;"><h3 class="m-0 text-dark"><i class="fa-solid fa-file-signature me-2"></i>SERBEST MESLEK MAKBUZU</h3><i class="fa-solid fa-xmark game-close-btn" style="position:static;" onclick="closeGame('smmModal')"></i></div><div class="row h-100"><div class="col-md-4" style="border-right:1px solid #eee; overflow-y:auto; padding-right:20px;"><div class="mb-2"><label class="form-label">GÖNDERİCİ BİLGİLERİ</label><input type="text" id="smmSender" class="form-control mb-1" placeholder="Ad Soyad / Ünvan" oninput="calcSMM()"><textarea id="smmSenderAddr" class="form-control mb-1" rows="2" placeholder="Adres" oninput="calcSMM()"></textarea><input type="text" id="smmSenderTax" class="form-control mb-3" placeholder="Vergi Dairesi / No" oninput="calcSMM()"></div><div class="mb-2"><label class="form-label">ALICI BİLGİLERİ</label><input type="text" id="smmReceiver" class="form-control mb-1" placeholder="Müşteri Adı" oninput="calcSMM()"><textarea id="smmReceiverAddr" class="form-control mb-1" rows="2" placeholder="Adres" oninput="calcSMM()"></textarea><input type="text" id="smmReceiverTax" class="form-control mb-3" placeholder="Vergi Dairesi / No" oninput="calcSMM()"></div><div class="mb-3"><label class="form-label">Hizmet Açıklaması</label><textarea id="smmDesc" class="form-control" placeholder="Danışmanlık Hizmeti vb." oninput="calcSMM()"></textarea></div><hr><div class="mb-3"><label class="form-label fw-bold text-primary">BRÜT ÜCRET (TL)</label><input type="number" id="smmGross" class="form-control form-control-lg" placeholder="10000" oninput="calcSMM()"></div><div class="row g-2"><div class="col-6"><label class="form-label">Stopaj %</label><select id="smmStopajRate" class="form-select" oninput="calcSMM()"><option value="0.20">%20</option><option value="0.00">%0</option></select></div><div class="col-6"><label class="form-label">KDV %</label><select id="smmVatRate" class="form-select" oninput="calcSMM()"><option value="0.20">%20</option><option value="0.10">%10</option><option value="0.00">%0</option></select></div></div><button class="btn btn-dark w-100 mt-4" onclick="printSMM()"><i class="fa-solid fa-print"></i> MAKBUZU YAZDIR (PDF)</button></div><div class="col-md-8 d-flex justify-content-center bg-light p-4" style="overflow-y:auto;"><div class="smm-paper" id="smmPreview"><div class="smm-header"><div class="smm-title">SERBEST MESLEK MAKBUZU</div><small>213 Sayılı V.U.K. Hükümlerine Göre Düzenlenmiştir.</small></div><div class="smm-info"><div class="smm-box"><b>GÖNDERİCİ:</b><br><span id="prevSmmSender">...</span><br><span id="prevSmmSenderAddr">...</span><br><span id="prevSmmSenderTax">...</span></div><div class="smm-box"><b>ALICI:</b><br><span id="prevSmmReceiver">...</span><br><span id="prevSmmReceiverAddr">...</span><br><span id="prevSmmReceiverTax">...</span></div></div><div style="margin-bottom:15px;"><b>Tarih:</b> <span id="prevSmmDate">24.11.2025</span><br><b>Açıklama:</b> <span id="prevSmmDesc">...</span></div><table class="smm-table"><tr><th>Detay</th><th style="text-align:right;">Tutar (TL)</th></tr><tr><td>BRÜT ÜCRET</td><td style="text-align:right;" id="valGross">0.00</td></tr><tr><td>KDV (+)</td><td style="text-align:right;" id="valVat">0.00</td></tr><tr style="font-weight:bold; background:#eee;"><td>TOPLAM</td><td style="text-align:right;" id="valTotal">0.00</td></tr><tr><td>GELİR V. STOPAJI (-)</td><td style="text-align:right; color:red;" id="valStopaj">0.00</td></tr><tr style="font-size:1.2rem; font-weight:bold; border-top:2px solid #000;"><td>NET ALINAN</td><td style="text-align:right; color:green;" id="valNet">0.00</td></tr></table><div style="margin-top:20px; font-style:italic;">Yalnız <span id="textNet">Sıfır</span> Türk Lirasıdır.</div><div style="margin-top:40px; text-align:right;"><b>İMZA / KAŞE</b><br><br>.........................</div></div></div></div></div></div>
+<div class="game-overlay" id="giderPusulasıModal"><div class="game-window" style="width: 95%; max-width: 1000px; height: 90vh;"><div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;"><h3 class="m-0 text-warning"><i class="fa-solid fa-file-invoice-dollar me-2"></i>GİDER PUSULASI OLUŞTURUCU</h3><i class="fa-solid fa-xmark game-close-btn" style="position:static;" onclick="closeGame('giderPusulasıModal')"></i></div><div class="row h-100"><div class="col-md-4" style="border-right:1px solid #eee; overflow-y:auto; padding-right:20px;"><div class="mb-3"><label class="form-label">İŞİ YAPAN (SATICI)</label><input type="text" id="gpSeller" class="form-control mb-1" placeholder="Ad Soyad" oninput="calcGP()"><input type="text" id="gpSellerTax" class="form-control mb-1" placeholder="TCKN" oninput="calcGP()"><textarea id="gpSellerAddr" class="form-control" rows="2" placeholder="Adres" oninput="calcGP()"></textarea></div><div class="mb-3"><label class="form-label">İŞİN MAHİYETİ</label><textarea id="gpDesc" class="form-control" placeholder="Boya badana işçiliği vb." oninput="calcGP()"></textarea></div><div class="mb-3"><label class="form-label">TARİH</label><input type="date" id="gpDate" class="form-control" oninput="calcGP()"></div><hr><div class="mb-3"><label class="form-label fw-bold text-primary">BRÜT TUTAR (TL)</label><input type="number" id="gpGross" class="form-control form-control-lg" placeholder="5000" oninput="calcGP()"></div><div class="mb-3"><label class="form-label">STOPAJ ORANI</label><select id="gpStopajRate" class="form-select" oninput="calcGP()"><option value="0.10">%10 (Hizmet vb.)</option><option value="0.20">%20 (Kiralama vb.)</option><option value="0.00">%0 (Muaf)</option></select></div><button class="btn btn-warning w-100 mt-4 text-white fw-bold" onclick="printGP()"><i class="fa-solid fa-print"></i> PUSULAYI YAZDIR (PDF)</button></div><div class="col-md-8 d-flex justify-content-center bg-secondary p-4" style="overflow-y:auto;"><div class="gp-paper" id="gpPreview"><div class="gp-header"><div class="gp-title">GİDER PUSULASI</div><small>213 Sayılı V.U.K. Hükümlerine Göre Düzenlenmiştir.</small></div><div class="gp-row"><div class="gp-label">TARİH:</div><div class="gp-val" id="prevGpDate">...</div></div><div class="gp-row"><div class="gp-label">ALICI (BİZ):</div><div class="gp-val">ŞİRKET ÜNVANI A.Ş.</div></div><div class="gp-row"><div class="gp-label">İŞİ YAPAN:</div><div class="gp-val"><span id="prevGpSeller">...</span> <br> <small id="prevGpSellerTax">...</small> <br> <small id="prevGpSellerAddr">...</small></div></div><table class="gp-table"><thead><tr><th>İŞİN MAHİYETİ</th><th>TUTAR (TL)</th></tr></thead><tbody><tr><td id="prevGpDesc" style="text-align:left;">...</td><td style="text-align:right;" id="valGpGross">0.00</td></tr></tbody></table><div class="gp-total-box"><div style="display:flex; justify-content:space-between;"><span>BRÜT:</span><span id="valGpGrossTotal">0.00</span></div><div style="display:flex; justify-content:space-between; color:red;"><span>STOPAJ (-):</span><span id="valGpStopaj">0.00</span></div><hr style="margin:5px 0;"><div style="display:flex; justify-content:space-between; font-weight:900; font-size:1.1rem; color:green;"><span>NET:</span><span id="valGpNet">0.00</span></div></div><div style="clear:both; margin-top:20px; font-style:italic;">Yalnız <span id="textGpNet">Sıfır</span> Türk Lirasıdır.</div><div style="display:flex; justify-content:space-between; margin-top:50px; text-align:center;"><div style="width:150px;"><b>TESLİM EDEN</b><br>(İmza)</div><div style="width:150px;"><b>TESLİM ALAN</b><br>(Kaşe/İmza)</div></div></div></div></div></div></div>
+
+<div class="ai-chat-overlay" id="aiModal"><div class="ai-chat-window"><div class="chat-header"><div class="chat-title"><i class="fa-solid fa-robot"></i> YASİM Asistan</div><button class="btn btn-light btn-sm rounded-circle" onclick="chatKapat()"><i class="fa-solid fa-xmark"></i></button></div><div class="chat-body" id="chatBox"><div class="message ai">Selam kanka! 👋 Ben YASİM. Bana sesli komut verebilirsin. <br>Örn: <b>"100 Kasa 500 TL Borç ekle"</b> de, halledeyim.</div></div><div class="chat-footer"><button class="btn-mic" id="micBtn" onclick="sesliKomutBaslat()"><i class="fa-solid fa-microphone"></i></button><input type="text" class="chat-input" id="chatInput" placeholder="Mesaj yazın..." onkeypress="handleEnter(event)"><button class="btn-send" onclick="mesajGonder()"><i class="fa-solid fa-paper-plane"></i></button></div></div></div>
+<div class="game-overlay" id="mizanModal">
+  <div class="game-window" style="width:90%; max-width:1000px; height:80vh;">
+    <i class="fa-solid fa-xmark game-close-btn" onclick="closeGame('mizanModal')"></i>
+    <h3 class="text-center text-primary mb-3"><i class="fa-solid fa-scale-balanced"></i> MİZAN RAPORU (ÖZET)</h3>
+    <div class="table-responsive h-100">
+      <table class="table table-striped table-hover table-bordered">
+        <thead class="table-dark">
+          <tr>
+            <th>KOD</th>
+            <th>HESAP ADI</th>
+            <th class="text-end">BORÇ TOPLAM</th>
+            <th class="text-end">ALACAK TOPLAM</th>
+            <th class="text-end">BAKİYE</th>
+          </tr>
+        </thead>
+        <tbody id="mizanBody">
+            </tbody>
+        <tfoot id="mizanFooter" class="fw-bold table-light">
+            </tfoot>
+      </table>
+    </div>
+  </div>
+</div>
+<nav class="navbar-custom">
+    <div class="container-fluid px-4 d-flex align-items-center">
+        
+        <div style="flex: 1; display: flex; justify-content: flex-start;">
+            <span class="brand-text" style="font-size: 1.3rem;">
+                <i class="fa-solid fa-layer-group me-2"></i> YASİM v44.27
+            </span>
+        </div>
+
+        <div style="flex: 1; display: flex; justify-content: center;">
+            <span onclick="openGame('creditsModal')" class="rgb-credits">
+                EMEĞİ GEÇENLER
+            </span>
+        </div>
+
+        <div style="flex: 1; display: flex; justify-content: flex-end;">
+            <div class="glass-badge">
+                <i class="fa-solid fa-user-tie me-2 text-dark"></i> 
+                Şuanda Deneme Sürümü Kullanıyorsunuz
+            </div>
+        </div>
+
+    </div>
+</nav>
+<div class="container-fluid"><div class="row g-4"><div class="col-12"><div class="row g-4"><div class="col-lg-4"><div class="card-panel"><h5 class="panel-title mb-4"><i class="fa-solid fa-pen-to-square text-primary"></i> Fiş İşlemleri</h5><div class="row g-3 mb-3"><div class="col-6"><label class="form-label">Fiş Tarihi</label><input type="date" class="form-control" id="fisTarihi" value="2025-11-23"></div><div class="col-6"><label class="form-label">Fiş No</label><input type="text" class="form-control" value="000124" readonly style="background-color: #f1f5f9;"></div></div><div class="mb-3"><label class="form-label">Açıklama</label><input type="text" class="form-control" placeholder="İşlem açıklaması giriniz..."></div><hr style="border-color: #e2e8f0; margin: 25px 0;"><div class="mb-3 custom-dropdown-wrapper"><label class="form-label">Hesap Kodu / Adı</label><div class="input-group"><input type="text" id="hesapInput" class="form-control" placeholder="Hesap ara (Örn: 100 Kasa)..." autocomplete="off" style="border-right: 0; border-top-right-radius: 0; border-bottom-right-radius: 0;"><button class="btn btn-light border border-start-0" type="button" onclick="temizle()" style="border-color: #e2e8f0; border-top-right-radius: 10px; border-bottom-right-radius: 10px;"><i class="fa-solid fa-xmark text-muted"></i></button></div><div id="hesapDropdown" class="account-dropdown"></div></div><div class="row g-3 mb-4"><div class="col-6"><label class="form-label">Tutar (TL)</label><input type="number" id="tutarInput" class="form-control" placeholder="0"></div><div class="col-6"><label class="form-label">Yön</label><select id="yonInput" class="form-select"><option value="borc">Borç (Giriş)</option><option value="alacak">Alacak (Çıkış)</option></select></div></div><button onclick="ekle()" class="btn-primary-modern w-100 py-3 mb-2"><i class="fa-solid fa-floppy-disk me-2"></i> Yevmiye Defterine Kaydet</button><button onclick="chatAc()" class="btn-ai-purple-flow">YASİM AI ASİSTAN</button><div class="mt-4 text-center"><h6>Borç / Alacak Dengesi</h6><canvas id="balanceChart" style="max-height: 200px;"></canvas><button onclick="grafigiGuncelle()" class="btn btn-sm btn-outline-dark mt-2">Grafiği Yenile</button></div></div></div>
+<div class="col-lg-8">
+    <div class="card-panel">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h5 class="panel-title"><i class="fa-solid fa-book-open text-success"></i> Yevmiye Defteri</h5>
+            <div class="export-btn-group"><button onclick="exportPDF()" class="btn btn-outline-danger" title="PDF"><i class="fa-solid fa-file-pdf"></i></button><button onclick="exportExcel()" class="btn btn-outline-success" title="Excel"><i class="fa-solid fa-file-excel"></i></button><button onclick="exportWord()" class="btn btn-outline-primary" title="Word"><i class="fa-solid fa-file-word"></i></button><button onclick="defteriSifirla()" class="btn btn-danger text-white" title="Temizle"><i class="fa-solid fa-trash-can"></i></button></div>
+        </div>
+        <div class="yevmiye-container d-flex gap-3">
+            <div class="custom-frame flex-grow-1" id="defterIcerik">
+                <div class="date-header" id="displayDate">23.11.2025</div>
+                <div class="bottom-lines">
+                    <div class="line-left"></div>
+                    <div class="line-right"></div>
+                </div>
+            </div>
+            <div class="simple-line-frame flex-grow-1" id="sagDefterIcerik">
+                </div>
+        </div>
+    </div>
+</div>
+</div></div></div>
+<div class="col-12"><div class="sidebar-container">
+<div class="sidebar-header">GENEL YÖNETİM</div>
+<a href="#" class="menu-link active"><i class="fa-solid fa-book-open"></i> Yevmiye Fişi</a>
+<a onclick="openMizan()" class="menu-link"><i class="fa-solid fa-chart-pie"></i> Mizan Raporu</a>
+<a href="#" class="menu-link"><i class="fa-solid fa-users"></i> Cari Hesaplar</a>
+<div class="sidebar-header header-red-flow">AKADEMİK MUHASEBE</div><a onclick="startSubjectExam('genel1')" class="menu-link"><i class="fa-solid fa-book"></i> Genel Muhasebe 1</a><a onclick="startSubjectExam('genel2')" class="menu-link"><i class="fa-solid fa-book-open"></i> Genel Muhasebe 2</a><a onclick="startSubjectExam('donemsonu')" class="menu-link"><i class="fa-solid fa-calendar-xmark"></i> Dönem Sonu İşlemler</a><a onclick="startSubjectExam('maliyet')" class="menu-link"><i class="fa-solid fa-industry"></i> Maliyet Muhasebesi</a><a onclick="startSubjectExam('yonetim')" class="menu-link"><i class="fa-solid fa-user-tie"></i> Yönetim Muhasebesi</a><a onclick="startSubjectExam('finanaliz')" class="menu-link"><i class="fa-solid fa-chart-line"></i> Finansal Tablolar Analizi</a><a onclick="startSubjectExam('disticaret')" class="menu-link"><i class="fa-solid fa-ship"></i> Dış Ticaret Muhasebesi</a><div class="sidebar-header header-purple-flow">ARAÇLAR</div><a onclick="openGame('vatWizardModal')" class="menu-link"><i class="fa-solid fa-wand-magic-sparkles"></i> KDV Sihirbazı</a><a onclick="openGame('qrModal'); startQR();" class="menu-link"><i class="fa-solid fa-qrcode"></i> QR/Barkod Okuyucu</a><a onclick="openGame('eInvoiceModal'); updInv();" class="menu-link"><i class="fa-solid fa-file-invoice"></i> E-Fatura (PRO)</a><a onclick="openGame('vatReturnModal')" class="menu-link"><i class="fa-solid fa-file-signature"></i> E-Beyanname (KDV)</a><a onclick="openGame('eReconModal'); updRecon();" class="menu-link"><i class="fa-solid fa-handshake"></i> E-Mutabakat</a><a onclick="openGame('smmModal'); calcSMM();" class="menu-link"><i class="fa-solid fa-file-contract"></i> S.M. Makbuzu (Detaylı)</a><a onclick="openGame('giderPusulasıModal'); calcGP();" class="menu-link"><i class="fa-solid fa-file-invoice-dollar"></i> Gider Pusulası</a><a onclick="openGame('amortizationModal')" class="menu-link"><i class="fa-solid fa-calculator"></i> Amortisman Tablosu</a><a onclick="openGame('costModal')" class="menu-link"><i class="fa-solid fa-utensils"></i> Maliyet Reçetesi</a><a onclick="openGame('gradeModal')" class="menu-link"><i class="fa-solid fa-graduation-cap"></i> Vize / Final Hesapla</a><a onclick="openGame('ibanModal')" class="menu-link"><i class="fa-solid fa-credit-card"></i> Dijital IBAN Kartı</a><div class="sidebar-header header-red-flow">EĞİTİM & OYUN MODÜLLERİ</div><a onclick="openGame('tdhpGameModal'); startTDHPGame();" class="menu-link game-link"><i class="fa-solid fa-brain"></i> 1-TDHP Ezber</a><a onclick="openGame('examGameModal'); startExamGame();" class="menu-link game-link"><i class="fa-solid fa-file-pen"></i> 2-Sınav Sim</a><a onclick="openGame('auditGameModal'); nextAudit();" class="menu-link game-link"><i class="fa-solid fa-magnifying-glass"></i> 3-Müfettiş</a><a onclick="openGame('tetrisGameModal'); startTetris();" class="menu-link game-link"><i class="fa-solid fa-shapes"></i> 4-Tetris</a><a onclick="openGame('factoryGameModal');" class="menu-link game-link"><i class="fa-solid fa-industry"></i> 5-Fabrika</a><a onclick="openGame('flashcardGameModal'); startFlashcardGame();" class="menu-link game-link text-warning"><i class="fa-solid fa-star me-2"></i> 6-Kartlar</a><a onclick="openGame('docMatchGameModal'); startDocMatchGame();" class="menu-link game-link" style="border-color:#0ea5e9;"><i class="fa-solid fa-folder-open" style="color:#0ea5e9;"></i> 7-Belge Avcısı</a><a onclick="openGame('uniGameModal'); startUniGame();" class="menu-link game-link" style="border-color:#7e22ce;"><i class="fa-solid fa-graduation-cap" style="color:#7e22ce;"></i> 8-Dönem Sonu (Lisans)</a></div></div></div></div>
+<script>
+const rawHesapListesi=["100. Kasa","101. Alınan Çekler","102. Bankalar","103. Verilen Çekler Ve Ödeme Emirleri(-)","108. Diğer Hazır Değerler","110. Hisse Senetleri","111. Özel Kesim Tahvil Senet Ve Bonoları","112. Kamu Kesimi Tahvil, Senet Ve Bonoları","118. Diğer Menkul Kıymetler","119. Menkul Kıymetler Değer Düşüklüğü Karşılığı(-)","120. Alıcılar","121. Alacak Senetleri","122. Alacak Senetleri Reeskontu(-)","124. Kazanılmamış Finansal Kiralama Faiz Gelirleri(-)","126. Verilen Depozito Ve Teminatlar","127. Diğer Ticari Alacaklar","128. Şüpheli Ticari Alacaklar","129. Şüpheli Ticari Alacaklar Karşılığı(-)","131. Ortaklardan Alacaklar","132. İştiraklerden Alacaklar","133. Bağlı Ortaklıklardan Alacaklar","135. Personelden Alacaklar","136. Diğer Çeşitli Alacaklar","137. Diğer Alacak Senetleri Reeskontu(-)","138. Şüpheli Diğer Alacaklar","139. Şüpheli Diğer Alacaklar Karşılığı(-)","150. İlk Madde Malzeme","151. Yarımamuller","152. Mamuller","153. Ticari Mallar","157. Diğer Stoklar","158. Stok Değer Düşüklüğü Karşılığı(-)","159. Verilen Sipariş Avansları","170. Yıllara Yaygın İnşaat Ve Onarım Maliyetleri","179. Taşeronlara Verilen Avanslar","180. Gelecek Aylara Ait Giderler","181. Gelir Tahakkukları","190. Devreden Kdv","191. İndirilecek Kdv","192. Diğer Kdv","193. Peşin Ödenen Vergiler Ve Fonlar","195. İş Avansları","196. Personel Avansları","197. Sayım Ve Tesellüm Noksanları","198. Diğer Çeşitli Dönen Varlıklar","199. Diğer Dönen Varlıklar Karşılığı(-)","220. Alıcılar","221. Alacak Senetleri","222. Alacak Senetleri Reeskontu(-)","224. Kazanılmamış Finansal Kiralama Faiz Gelirleri(-)","226. Verilen Depozito Ve Teminatlar","229. Şüpheli Ticari Alacaklar Karşılığı(-)","231. Ortaklardan Alacaklar","232. İştiraklerden Alacaklar","233. Bağlı Ortaklıklardan Alacaklar","235. Personelden Alacaklar","236. Diğer Çeşitli Alacaklar","237. Diğer Alacak Senetleri Reeskontu(-)","239. Şüpheli Diğer Alacaklar Karşılığı(-)","240. Bağlı Menkul Kıymetler","241. Bağlı Menkul Kıymetler Değer Düşüklüğü Karşılığı(-)","242. İştirakler","243. İştiraklere Sermaye Taahhütleri(-)","244. İştirakler Sermaye Payları Değer Düşüklüğü Karşılığı(-)","245. Bağlı Ortaklıklar","246. Bağlı Ortaklıklara Sermaye Taahhütleri(-)","247. Bağlı Ortaklıklar Sermaye Payları Değer Düşüklüğü Karşılığı(-)","248. Diğer Mali Duran Varlıklar","249. Diğer Mali Duran Varlıklar Karşılığı(-)","250. Arazi Ve Arsalar","251. Yer Altı Ve Yer Üstü Düzenleri","252. Binalar","253. Tesis, Makine Ve Cihazlar","254. Taşıtlar","255. Demirbaşlar","256. Diğer Maddi Duran Varlıklar","257. Birikmiş Amortismanlar(-)","258. Yapılmakta Olan Yatırımlar","259. Verilen Avanslar","260. Haklar","261. Şerefiye","262. Kuruluş Ve Örgütlenme Giderleri","263. Araştırma Ve Geliştirme Giderleri","264. Özel Maliyetler","267. Diğer Maddi Olmayan Duran Varlıklar","268. Birikmiş Amortismanlar(-)","269. Verilen Avanslar","271. Arama Giderleri","272. Hazırlık Ve Geliştirme Giderleri","277. Diğer Özel Tükenmeye Tabi Varlıklar","278. Birikmiş Tükenme Payları(-)","279. Verilen Avanslar","280. Gelecek Yıllara Ait Giderler","281. Gelir Tahakkukları","291. Gelecek Yıllarda İndirilecek Kdv","292. Diğer Kdv","293. Gelecek Yıllar İhtiyacı Stoklar","294. Elden Çıkarılacak Stoklar Ve Maddi Duran Varlıklar","295. Peşin Ödenen Vergi Ve Fonlar","297. Diğer Çeşitli Duran Varlıklar","298. Stok Değer Düşüklüğü Karşılığı(-)","299. Birikmiş Amortismanlar(-)","300. Banka Kredileri","301. Finansal Kiralama İşlemlerinden Borçlar","302. Ertelenmiş Finansal Kiralama Borçlanma Maliyetleri(-)","303. Uzun Vadeli Kredilerin Anapara Taksitleri Ve Faizleri","304. Tahvil Anapara Borç, Taksit Ve Faizleri","305. Çıkarılan Bonolar Ve Senetler","306. Çıkarılmış Diğer Menkul Kıymetler","308. Menkul Kıymetler İhraç Farkı(-)","309. Diğer Mali Borçlar","320. Satıcılar","321. Borç Senetleri","322. Borç Senetleri Reeskontu(-)","326. Alınan Depozito Ve Teminatlar","329. Diğer Ticari Borçlar","331. Ortaklara Borçlar","332. İştiraklere Borçlar","333. Bağlı Ortaklıklara Borçlar","335. Personele Borçlar","336. Diğer Çeşitli Borçlar","337. Diğer Borç Senetleri Reeskontu(-)","340. Alınan Sipariş Avansları","349. Alınan Diğer Avanslar","350. Yıllara Yaygın İnşaat ve Onarım Hakedişleri","360. Ödenecek Vergi ve Fonlar","361. Ödenecek Sosyal Güvenlik Kesintileri","368. Vadesi Geçmiş, Erte. veya Taksi. Vergi ve Diğ. Yüküm.","369. Ödenecek Diğer Yükümlülükler","370. Dönem Karı Vergi ve Diğer Yasal Yükümlülük Karşılıkları","371. Dönem Karının Peşin Ödenen Vergi ve Diğer Yükümlülükleri (-)","372. Kıdem Tazminatı Karşılığı","373. Maliyet Giderleri Karşılığı","379. Diğer Borç ve Gider Karşılıkları","380. Gelecek Aylara Ait Gelirler","381. Gider Tahakkukları","391. Hesaplanan KDV","392. Diğer KDV","393. Merkez ve Şubeler Cari Hesabı","397. Sayım ve Tesellüm Fazlaları","399. Diğer Çeşitli Yabancı Kaynaklar","400. Banka Kredileri","401. Finansal Kiralama İşlemlerinden Borçlar","402. Ertelenmiş Finansal Kiralama Borçlanma Maliyetleri(-)","405. Çıkarılmış Tahviller","407. Çıkarılmış Diğer Menkul Kıymetler","408. Menkul Kıymetler İhraç Farkı(-)","409. Diğer Mali Borçlar","420. Satıcılar","421. Borç Senetleri","422. Borç Senetleri Reeskontu(-)","426. Alınan Depozito Ve Teminatlar","429. Diğer Ticari Borçlar","431. Ortaklara Borçlar","432. İştiraklere Borçlar","433. Bağlı Ortaklıklara Borçlar","436. Diğer Çeşitli Borçlar","437. Diğer Borç Senetleri Reeskontu(-)","438. Kamuya Olan Ertelenmiş Veya Taksitlendirilmiş Borçlar","440. Alınan Sipariş Avansları","449. Alınan Diğer Avanslar","472. Kıdem Tazminatı Karşılığı","479. Diğer Borç Ve Gider Karşılıkları","480. Gelecek Yıllara Ait Gelirler","481. Gider Tahakkukları","492. Gelecek Yıllara Ertelenmiş Veya Terkin Edilecek Kdv","493. Tesise Katılma Payları","499. Diğer Çeşitli Uzun Vadeli Yabancı Kaynaklar","500. Sermaye","501. Ödenmemiş Sermaye(-)","520. Hisse Senetleri İhraç Primleri","521. Hisse Senedi İptal Kârları","522. Maddi Duran Varlık Yeniden Değerleme Artışları","523. İştirakler Yeniden Değerleme Artışları","524. Maliyet Artışları Fonu","529. Diğer Sermaye Yedekleri","540. Yasal Yedekler","541. Statü Yedekleri","542. Olağanüstü Yedekler","548. Diğer Kâr Yedekleri","549. Özel Fonlar","570. Geçmiş Yıllar Kârları","580. Geçmiş Yıllar Zararları (-)","590. Dönem Net Karı","591. Dönem Net Zararı (-)","600. Yurtiçi Satışlar","601. Yurtdışı Satışlar","602. Diğer Gelirler","610. Satıştan İadeler (-)","611. Satış İskontoları (-)","612. Diğer İndirimler (-)","620. Satılan Mamuller Maliyeti (-)","621. Satılan Ticari Mallar Maliyeti (-)","622. Satılan Hizmet Maliyeti (-)","623. Diğer Satışların Maliyeti (-)","630. Araştırma ve Geliştirme Gider (-)","631. Pazarlama ,Satış ve Dağıtım Gider (-)","632. Genel Yönetim Giderleri(-)","640. İştiraklerden Temettü Gelirleri","641. Bağlı Ortaklıklardan Temettü Gelirleri","642. Faiz Gelirleri","643. Komisyon Gelirleri","644. Konusu Kalmayan Karşılıklar","645. Menkul Kıymet Satış Karları","646. Kambiyo Karları","647. Reeskont Faiz Gelirleri","648. Enflasyon Düzeltmesi Karları","649. Diğer Olağan Gelir ve Karlar","653. Komisyon Giderleri (-)","654. Karşılık Giderleri (-)","655. Menkul Kıymet Satış Zararları (-)","656. Kambiyo Zararları (-)","657. Reeskont Faiz Giderleri (-)","658. Enflasyon Düzeltmesi Zararları(-)","659. Diğer Olağan Gider ve Zararlar (-)","660. Kısa Vadeli Borçlanma Giderleri (-)","661. Uzun Vadeli Borçlanma Giderleri (-)","671. Önceki Dönem Gelir ve Karları","679. Diğer Olağandışı Gelir ve Karlar","680. Çalışmayan Kısım Gider ve Zararları (-)","681. Önceki Dönem Gider ve Zararları (-)","689. Diğer Olağandışı Gider ve Zararlar (-)","690. Dönem Karı veya Zararı","691. Dönem Karı Vergi ve Diğer Yasal Yükümlülük Karşılıkları (-)","692. Dönem Net Karı veya Zararı","697. Yıllara Yaygın İnşaat Enflasyon Düzeltme","700. Maliyet Muhasebesi Bağlantı Hesapları","701. Maliyet Muhasebesi Yansıtma Hesabı","710. Direkt İlk Madde ve Malzeme Giderleri","711. Direkt İlk Madde ve Malzeme Yansıtma Hesabı","712. Direkt İlk Madde ve Malzeme Fiyat Farkı","713. Direkt İlk Madde ve Malzeme Miktar Farkı","720. Direkt İşçilik Giderleri","721. Direkt İşçilik Giderleri Yansıtma Hesabı","722. Direkt İşçilik Ücret Farkları","723. Direkt İşçilik Süre (Zaman) Farkları","730. Genel Üretim Giderleri","731. Genel Üretim Giderleri Yansıtma Hesabı","732. Genel Üretim Giderleri Bütçe Farkları","733. Genel Üretim Giderleri Verimlilik Farkları","734. Genel Üretim Giderleri Kapasite Farkları","740. Hizmet Üretim Maliyeti","741. Hizmet Üretim Maliyeti Yansıtma Hesabı","742. Hizmet Üretim Maliyeti Fark Hesapları","750. Araştırma ve Geliştirme Giderleri","751. Araştırma ve Geliştirme Giderleri Yansıtma Hesabı","752. Araştırma ve Geliştirme Gider Farkları","760. Pazarlama ,Satış ve Dağıtım Giderleri","761. Pazarlama ,Satış ve Dağıtım Giderleri Yansıtma Hesabı","762. Pazarlama ,Satış ve Dağıtım Giderleri Fark Hesabı","770. Genel Yönetim Giderleri","771. Genel Yönetim Giderleri Yansıtma Hesabı","772. Genel Yönetim Gider Farkları Hesabı","780. Finansman Giderleri","781. Finansman Giderleri Yansıtma Hesabı","782. Finansman Giderleri Fark Hesabı","790. İlk Madde ve Malzeme Giderleri","791. İşçi Ücret ve Giderleri","792. Memur Ücret ve Giderleri","793. Dışarıdan Sağlanan Fayda ve Hizmetler","794. Çeşitli Giderler","795. Vergi, Resim ve Harçlar","796. Amortismanlar ve Tükenme Payları","797. Finansman Giderleri","798. Gider Çeşitleri Yansıtma Hesabı","799. Üretim Maliyet Hesabı"];
+const uniqueHesapListesi=[...new Set(rawHesapListesi)]; const hesapPlan=uniqueHesapListesi.map(item=>{ const splitIndex=item.indexOf('.'); const kod=item.substring(0, splitIndex).trim(); const ad=item.substring(splitIndex+1).trim(); return { kod, ad, full: `${kod} - ${ad}` }; }); hesapPlan.sort((a, b)=>parseInt(a.kod)-parseInt(b.kod));
+const dropdown=document.getElementById('hesapDropdown'); const input=document.getElementById('hesapInput'); let filteredData=[]; let displayedCount=0; const BATCH_SIZE=10;
+function openDropdown(){ if(dropdown.style.display==="block") return; if(dropdown.innerHTML==="" || input.value==="") { filteredData=hesapPlan; dropdown.innerHTML=""; displayedCount=0; loadMore(); } dropdown.style.display="block"; }
+input.addEventListener('click', openDropdown); input.addEventListener('focus', openDropdown); input.addEventListener('input', function(){ const val=this.value.toUpperCase(); filteredData=hesapPlan.filter(h=>h.full.toUpperCase().includes(val)); dropdown.innerHTML=""; displayedCount=0; dropdown.style.display="block"; loadMore(); });
+document.addEventListener('click', function(e){ if(!input.contains(e.target) && !dropdown.contains(e.target)) { dropdown.style.display='none'; } }); dropdown.addEventListener('scroll', function(){ if(dropdown.scrollTop+dropdown.clientHeight>=dropdown.scrollHeight-5) { loadMore(); } });
+function loadMore(){ const nextBatch=filteredData.slice(displayedCount, displayedCount+BATCH_SIZE); nextBatch.forEach(hesap=>{ const item=document.createElement('div'); item.className='dropdown-item-custom'; item.innerHTML=`<span class="code-badge">${hesap.kod}</span> ${hesap.ad}`; item.onclick=function(){ selectAccount(hesap.full); }; dropdown.appendChild(item); }); displayedCount+=nextBatch.length; }
+function selectAccount(val){ input.value=val; dropdown.style.display='none'; document.getElementById("tutarInput").focus(); } function temizle(){ input.value=""; dropdown.style.display='none'; } 
+
+// --- GÜNCELLENEN KAYDET/YÜKLE FONKSİYONLARI ---
+function verileriKaydet() { 
+    localStorage.setItem('muhasebeDefteri', document.getElementById('defterIcerik').innerHTML); 
+    localStorage.setItem('sagMuhasebeDefteri', document.getElementById('sagDefterIcerik').innerHTML); 
+    grafigiGuncelle(); 
+}
+function verileriYukle() { 
+    const d = localStorage.getItem('muhasebeDefteri'); 
+    const dSag = localStorage.getItem('sagMuhasebeDefteri');
+    if(d) { document.getElementById('defterIcerik').innerHTML = d; }
+    if(dSag) { document.getElementById('sagDefterIcerik').innerHTML = dSag; }
+    grafigiGuncelle(); 
+}
+window.onload = function() { verileriYukle(); };
+
+let myChart = null;
+function grafigiGuncelle() {
+    let toplamBorc = 0;
+    let toplamAlacak = 0;
+    // Sadece sol defterden veri alıyoruz (Çünkü sağdaki zaten kopya)
+    document.querySelectorAll('#defterIcerik .col-left .account-amount').forEach(el => { toplamBorc += parseFloat(el.innerText.replace(' ₺','').replace('.','').replace(',','.')); });
+    document.querySelectorAll('#defterIcerik .col-right .account-amount').forEach(el => { toplamAlacak += parseFloat(el.innerText.replace(' ₺','').replace('.','').replace(',','.')); });
+    const ctx = document.getElementById('balanceChart').getContext('2d');
+    if (myChart) myChart.destroy(); 
+    myChart = new Chart(ctx, { type: 'doughnut', data: { labels: ['Toplam Borç', 'Toplam Alacak'], datasets: [{ data: [toplamBorc, toplamAlacak], backgroundColor: ['#ef4444', '#22c55e'], borderWidth: 1 }] } });
+}
+
+function defteriSifirla(){ 
+    if(confirm("Tüm kayıtları silmek istediğine emin misin?")) { 
+        // İki defterden de satırları sil
+        document.querySelectorAll('#defterIcerik .transaction-row').forEach(row=>row.remove()); 
+        document.querySelectorAll('#sagDefterIcerik .transaction-row').forEach(row=>row.remove()); 
+        verileriKaydet(); 
+    } 
+}
+
+// --- GÜNCELLENEN EKLEME FONKSİYONU (İKİ DEFTERE DE EKLEME) ---
+function ekle(){ 
+    const container=document.getElementById('defterIcerik'); 
+    const containerRight=document.getElementById('sagDefterIcerik'); 
+    
+    const hesap=document.getElementById("hesapInput").value; 
+    const tutar=document.getElementById("tutarInput").value; 
+    const yon=document.getElementById("yonInput").value; 
+    if(hesap==="" || tutar==="") return; 
+    
+    // GÜNCELLEME BURADA: maximumFractionDigits: 0 yaptık, kuruş yok oldu.
+    const formatliTutar=parseFloat(tutar).toLocaleString('tr-TR', {maximumFractionDigits: 0})+' ₺'; 
+    
+    let gorunenAd=hesap; 
+    if(hesap.includes('-')) { 
+        const parca=hesap.split('-'); 
+        gorunenAd=`<span style="font-weight:900">${parca[0].trim()}</span> ${parca[1].trim()}`; 
+    } 
+    
+    // SOL TARAF (NORMAL) İÇİN İÇERİK
+    const icerikSol=`<div class="entry-box"><div class="account-name">${gorunenAd}</div><div class="account-amount">${formatliTutar}</div></div>`; 
+    
+    // SAĞ TARAF (SADECE PARA) İÇİN İÇERİK
+    // Burada ismi ve kodu siliyoruz, sadece tutarı kalın bir şekilde yazıyoruz.
+    const icerikSag=`<div class="entry-box" style="border-bottom:none; padding-top:5px;"><div class="account-amount" style="font-weight:700; color:#000; font-size:1.1rem;">${formatliTutar}</div></div>`;
+
+    
+    // Her iki konteyner için de ekleme işlemini yap
+    addToContainer(container, icerikSol, yon);
+    addToContainer(containerRight, icerikSag, yon);
+    
+    document.getElementById("hesapInput").value=""; 
+    document.getElementById("tutarInput").value=""; 
+    document.getElementById("hesapInput").focus(); 
+    verileriKaydet(); 
+}
+
+function addToContainer(cont, content, yon) {
+    const rows=cont.getElementsByClassName('transaction-row'); 
+    const lastRow=rows.length>0 ? rows[rows.length-1] : null; 
+    
+    if(yon==="alacak") { 
+        let placed=false; 
+        for(let row of rows) { 
+            const rightCol=row.querySelector('.col-right'); 
+            if(rightCol.innerHTML.trim()==="") { 
+                rightCol.innerHTML=content; 
+                placed=true; 
+                break; 
+            } 
+        } 
+        if(!placed) { 
+            const yeniSatir=document.createElement('div'); 
+            yeniSatir.className='transaction-row'; 
+            yeniSatir.innerHTML=`<div class="col-left"></div><div class="col-right">${content}</div>`; 
+            // Alt çizgilerden önce ekle (eğer varsa)
+            const bottomLines = cont.querySelector('.bottom-lines');
+            if(bottomLines) {
+                cont.insertBefore(yeniSatir, bottomLines); 
+            } else {
+                cont.appendChild(yeniSatir);
+            }
+        } 
+    } else { 
+        let placed=false; 
+        if(lastRow) { 
+            const leftCol=lastRow.querySelector('.col-left'); 
+            if(leftCol.innerHTML.trim()==="") { 
+                leftCol.innerHTML=content; 
+                placed=true; 
+            } 
+        } 
+        if(!placed) { 
+            const yeniSatir=document.createElement('div'); 
+            yeniSatir.className='transaction-row'; 
+            yeniSatir.innerHTML=`<div class="col-left">${content}</div><div class="col-right"></div>`; 
+            const bottomLines = cont.querySelector('.bottom-lines');
+            if(bottomLines) {
+                cont.insertBefore(yeniSatir, bottomLines); 
+            } else {
+                cont.appendChild(yeniSatir);
+            }
+        } 
+    } 
+}
+
+function openMizan() {
+    let mizanData = {};
+    document.querySelectorAll('#defterIcerik .transaction-row').forEach(row => {
+        const leftBox = row.querySelector('.col-left .entry-box');
+        if (leftBox) parseAndAccumulate(leftBox, 'borc', mizanData);
+        const rightBox = row.querySelector('.col-right .entry-box');
+        if (rightBox) parseAndAccumulate(rightBox, 'alacak', mizanData);
+    });
+    const tbody = document.getElementById('mizanBody');
+    tbody.innerHTML = "";
+    let genToplamBorc = 0;
+    let genToplamAlacak = 0;
+    let genBakiye = 0;
+    const sortedKeys = Object.keys(mizanData).sort();
+    sortedKeys.forEach(key => {
+        const data = mizanData[key];
+        if(data.name.toLowerCase().includes("cari hesaplar") || key === "120" || key === "320") {
+             if(data.name.toLowerCase() === "cari hesaplar") return;
+        }
+        const bakiye = data.borc - data.alacak;
+        genToplamBorc += data.borc;
+        genToplamAlacak += data.alacak;
+        genBakiye += bakiye;
+        const fmtBorc = data.borc.toLocaleString('tr-TR', { maximumFractionDigits: 0 });
+        const fmtAlacak = data.alacak.toLocaleString('tr-TR', { maximumFractionDigits: 0 });
+        const fmtBakiye = bakiye.toLocaleString('tr-TR', { maximumFractionDigits: 0 });
+        const bakiyeColor = bakiye >= 0 ? 'text-dark' : 'text-danger';
+        tbody.innerHTML += `<tr><td><b>${key}</b></td><td>${data.name}</td><td class="text-end">${fmtBorc}</td><td class="text-end">${fmtAlacak}</td><td class="text-end fw-bold ${bakiyeColor}">${fmtBakiye}</td></tr>`;
+    });
+    const ftBorc = genToplamBorc.toLocaleString('tr-TR', { maximumFractionDigits: 0 });
+    const ftAlacak = genToplamAlacak.toLocaleString('tr-TR', { maximumFractionDigits: 0 });
+    const ftBakiye = genBakiye.toLocaleString('tr-TR', { maximumFractionDigits: 0 });
+    document.getElementById('mizanFooter').innerHTML = `<tr><td colspan="2" class="text-end">GENEL TOPLAM:</td><td class="text-end text-primary">${ftBorc}</td><td class="text-end text-success">${ftAlacak}</td><td class="text-end">${ftBakiye}</td></tr>`;
+    document.getElementById('mizanModal').style.display = 'flex';
+}
+
+function parseAndAccumulate(element, type, dataObj) {
+    let fullText = element.querySelector('.account-name').innerText.trim();
+    let code = "???";
+    let name = fullText;
+    const firstSpace = fullText.indexOf(' ');
+    if(firstSpace > -1 && !isNaN(fullText.substring(0, firstSpace))) {
+        code = fullText.substring(0, firstSpace);
+        name = fullText.substring(firstSpace + 1);
+    } else if (!isNaN(fullText.substring(0, 3))) {
+         code = fullText.substring(0, 3);
+         name = fullText.substring(3).trim();
+    }
+    let amountText = element.querySelector('.account-amount').innerText;
+    let amount = parseFloat(amountText.replace(' ₺','').replace(/\./g,'').replace(',','.'));
+    if(!dataObj[code]) { dataObj[code] = { name: name, borc: 0, alacak: 0 }; }
+    if(type === 'borc') dataObj[code].borc += amount;
+    else dataObj[code].alacak += amount;
+}
+
+document.getElementById('fisTarihi').addEventListener('change', function(){ let d=this.value.split('-'); document.getElementById('displayDate').innerText=`${d[2]}.${d[1]}.${d[0]}`; });
+function chatAc(){ document.getElementById('aiModal').style.display='flex'; } function chatKapat(){ document.getElementById('aiModal').style.display='none'; } function handleEnter(e){ if(e.key==='Enter') mesajGonder(); } function mesajGonder(){ const input=document.getElementById('chatInput'); const msg=input.value; if(msg.trim()==="") return; const chatBox=document.getElementById('chatBox'); chatBox.innerHTML+=`<div class="message user">${msg}</div>`; input.value=""; chatBox.scrollTop=chatBox.scrollHeight; const processed=processVoiceCommand(msg); if(processed) { applyCommand(processed); setTimeout(()=>{ chatBox.innerHTML+=`<div class="message ai">✅ İşlem Tamam: <b>${processed.code}</b> hesabına <b>${processed.amount} TL</b> ${processed.yon.toUpperCase()} kaydı.</div>`; chatBox.scrollTop=chatBox.scrollHeight; }, 600); } else { const reply=generateAIResponse(msg); setTimeout(()=>{ chatBox.innerHTML+=`<div class="message ai">${reply}</div>`; chatBox.scrollTop=chatBox.scrollHeight; }, 1000); } }
+function generateAIResponse(msg){ const lowerMsg=msg.toLowerCase(); if(lowerMsg.includes("merhaba") || lowerMsg.includes("selam")) return "Selam! YASİM Asistan hizmetinizde. 👋"; if(lowerMsg.includes("nasılsın") || lowerMsg.includes("naber")) return "Gayet iyiyim, kodlarım tıkırında! Sen nasılsın? 🤖"; if(lowerMsg.includes("ne yapıyorsun")) return "Yevmiye defterini bekliyorum, emirlerini dinliyorum. 💼"; if(lowerMsg.includes("teşekkür")) return "Rica ederim, lafı mı olur! 👊"; return "Anlayamadım ama '100 Kasa 500 Borç' dersen hemen eklerim!"; }
+function sesliKomutBaslat(){ if(!('webkitSpeechRecognition' in window)) { alert("Tarayıcın sesli komutu desteklemiyor (Chrome kullan)."); return; } const recognition=new webkitSpeechRecognition(); recognition.lang='tr-TR'; recognition.continuous=false; recognition.interimResults=false; const micBtn=document.getElementById('micBtn'); micBtn.classList.add('listening'); recognition.onend=function(){ micBtn.classList.remove('listening'); }; recognition.onresult=function(event){ document.getElementById('chatInput').value=event.results[0][0].transcript; mesajGonder(); }; recognition.start(); }
+function processVoiceCommand(text){ text=text.toLowerCase(); const codeMatch=text.match(/[0-9]{3}/); if(!codeMatch) return null; const code=codeMatch[0]; let yon=null; if(["borç","borc","word","boş","bot","bort","mor"].some(k=>text.includes(k))) yon="borc"; if(["alacak","olacak","al","anacak","alaçak"].some(k=>text.includes(k))) yon="alacak"; if(!yon) return null; let remainingText=text.replace(code, ""); const amountMatch=remainingText.match(/(\d+)/); if(!amountMatch) return null; return { code, amount: amountMatch[0], yon }; }
+function applyCommand(data){ const fullAccount=hesapPlan.find(h=>h.kod===data.code); const accountName=fullAccount ? fullAccount.full : data.code; document.getElementById("hesapInput").value=accountName; document.getElementById("tutarInput").value=data.amount; document.getElementById("yonInput").value=data.yon; ekle(); }
+function exportPDF(){ const element=document.getElementById('defterIcerik'); const opt={ margin: 0.5, filename: 'yevmiye_fisi.pdf', image: { type: 'jpeg', quality: 0.98 }, html2canvas: { scale: 2 }, jsPDF: { unit: 'in', format: 'letter', orientation: 'portrait' } }; html2pdf().set(opt).from(element).save(); }
+function exportWord(){ var header="<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'><head><meta charset='utf-8'><title>Export HTML to Word Document with JavaScript</title></head><body>"; var footer="</body></html>"; var sourceHTML=header+document.getElementById("defterIcerik").innerHTML+footer; var source='data:application/vnd.ms-word;charset=utf-8,' + encodeURIComponent(sourceHTML); var fileDownload=document.createElement("a"); document.body.appendChild(fileDownload); fileDownload.href=source; fileDownload.download='yevmiye_fisi.doc'; fileDownload.click(); document.body.removeChild(fileDownload); }
+function exportExcel(){ const data=[]; data.push(["Hesap Adı (Borç)", "Tutar (Borç)", "Hesap Adı (Alacak)", "Tutar (Alacak)"]); const rows=document.querySelectorAll('#defterIcerik .transaction-row'); rows.forEach(row=>{ const leftBox=row.querySelector('.col-left .entry-box'); const rightBox=row.querySelector('.col-right .entry-box'); let leftName="", leftAmount="", rightName="", rightAmount=""; if(leftBox) { leftName=leftBox.querySelector('.account-name').innerText; leftAmount=leftBox.querySelector('.account-amount').innerText; } if(rightBox) { rightName=rightBox.querySelector('.account-name').innerText; rightAmount=rightBox.querySelector('.account-amount').innerText; } data.push([leftName, leftAmount, rightName, rightAmount]); }); const ws=XLSX.utils.aoa_to_sheet(data); const wb=XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, "Yevmiye"); XLSX.writeFile(wb, "yevmiye_fisi.xlsx"); }
+function openGame(modalId){ document.getElementById(modalId).style.display='flex'; } function closeGame(modalId){ document.getElementById(modalId).style.display='none'; }
+let tdhpScore=0; let tdhpCombo=1; let tdhpTimer; let tdhpTimeLeft=60; let currentCorrectAnswer=null; function startTDHPGame(){ tdhpScore=0; tdhpCombo=1; tdhpTimeLeft=60; document.getElementById('tdhpScore').innerText=0; document.getElementById('tdhpCombo').innerText=1; document.getElementById('tdhpGameArea').style.display='block'; document.getElementById('tdhpGameOver').style.display='none'; clearInterval(tdhpTimer); tdhpTimer=setInterval(()=>{ tdhpTimeLeft--; document.getElementById('tdhpTime').innerText=tdhpTimeLeft; if(tdhpTimeLeft<=0) endTDHPGame(); }, 1000); nextTDHPQuestion(); } function nextTDHPQuestion(){ const rnd=Math.floor(Math.random()*hesapPlan.length); const q=hesapPlan[rnd]; currentCorrectAnswer=q.kod; let options=[q]; while(options.length<4) { const w=hesapPlan[Math.floor(Math.random()*hesapPlan.length)]; if(!options.includes(w)) options.push(w); } options.sort(()=>Math.random()-0.5); document.getElementById('tdhpQuestion').innerHTML=`<span style="font-size:0.8em; color:#64748b;">HESAP ADI:</span><br>${q.ad}`; let html=""; options.forEach(opt=>{ html+=`<div class="option-btn" onclick="checkTDHP(this, '${opt.kod}')">${opt.kod}</div>`; }); document.getElementById('tdhpOptions').innerHTML=html; } function checkTDHP(btn, answer){ if(document.querySelector('.option-btn.correct')) return; const allBtns=document.querySelectorAll('.option-btn'); if(answer===currentCorrectAnswer) { btn.classList.add('correct'); const points=10*tdhpCombo; tdhpScore+=points; tdhpCombo++; document.getElementById('tdhpScore').innerText=tdhpScore; document.getElementById('tdhpCombo').innerText=tdhpCombo; setTimeout(nextTDHPQuestion, 800); } else { btn.classList.add('wrong'); tdhpCombo=1; document.getElementById('tdhpCombo').innerText=1; allBtns.forEach(b=>{ if(b.innerText===currentCorrectAnswer) b.classList.add('correct'); }); setTimeout(nextTDHPQuestion, 1500); } } function endTDHPGame(){ clearInterval(tdhpTimer); document.getElementById('tdhpGameArea').style.display='none'; document.getElementById('tdhpGameOver').style.display='block'; document.getElementById('finalScore').innerText=tdhpScore; }
+const scenarios=[{ text: "İşletme 50.000 TL sermaye ile kuruldu. Para banka hesabına yatırıldı.", correctDr: ["102"], correctCr: ["500"] }, { text: "10.000 TL + %20 KDV ile ticari mal satın alındı. Tamamı peşin (Kasadan) ödendi.", correctDr: ["153", "191"], correctCr: ["100"] }, { text: "Müşteriye 5.000 TL + %20 KDV tutarında mal satıldı. Karşılığında çek alındı.", correctDr: ["101"], correctCr: ["600", "391"] }, { text: "Satıcılara olan 20.000 TL borç banka hesabından ödendi.", correctDr: ["320"], correctCr: ["102"] }, { text: "Personel Ahmet'e 2.000 TL avans nakit olarak verildi.", correctDr: ["196"], correctCr: ["100"] }]; let examCurrentIndex=0; let examCorrectCount=0; let examWrongCount=0; function startExamGame(){ examCurrentIndex=0; examCorrectCount=0; examWrongCount=0; updateExamUI(); document.getElementById('examGameOver').style.display='none'; document.getElementById('examGameArea').style.display='block'; const selects=document.querySelectorAll('.game-select'); let opts='<option value="">Seçiniz...</option>'; hesapPlan.forEach(h=>{ opts+=`<option value="${h.kod}">${h.full}</option>`; }); selects.forEach(s=>s.innerHTML=opts); loadExamQuestion(); } function updateExamUI(){ document.getElementById('examQNum').innerText=examCurrentIndex+1; document.getElementById('examCorrect').innerText=examCorrectCount; document.getElementById('examWrong').innerText=examWrongCount; document.getElementById('examFeedback').innerText=""; document.getElementById('examFeedback').className="mt-3 text-center fw-bold"; document.querySelectorAll('#examGameArea input').forEach(i=>i.value=""); document.querySelectorAll('#examGameArea select').forEach(s=>s.value=""); } function loadExamQuestion(){ if(examCurrentIndex>=scenarios.length) { finishExam(); return; } updateExamUI(); document.getElementById('examScenarioText').innerText=scenarios[examCurrentIndex].text; } function checkExamAnswer(){ const currentQ=scenarios[examCurrentIndex]; const selectedDr=[document.getElementById('examDrAcc1').value, document.getElementById('examDrAcc2').value].filter(v=>v!==""); const selectedCr=[document.getElementById('examCrAcc1').value, document.getElementById('examCrAcc2').value].filter(v=>v!==""); const isDrCorrect=selectedDr.length===currentQ.correctDr.length && selectedDr.every(v=>currentQ.correctDr.includes(v)); const isCrCorrect=selectedCr.length===currentQ.correctCr.length && selectedCr.every(v=>currentQ.correctCr.includes(v)); const fb=document.getElementById('examFeedback'); if(isDrCorrect && isCrCorrect) { fb.innerText="TEBRİKLER! DOĞRU KAYIT. ✅"; fb.classList.add('text-success'); examCorrectCount++; } else { fb.innerHTML=`YANLIŞ! ❌ <br> Olması Gereken: Borçlu [${currentQ.correctDr.join(', ')}] - Alacaklı [${currentQ.correctCr.join(', ')}]`; fb.classList.add('text-danger'); examWrongCount++; } setTimeout(()=>{ examCurrentIndex++; loadExamQuestion(); }, 3000); } function finishExam(){ document.getElementById('examGameArea').style.display='none'; document.getElementById('examGameOver').style.display='block'; let msg=""; if(examCorrectCount===5) msg="MÜKEMMEL! TAM PUAN! 🌟"; else if(examCorrectCount>=3) msg="GÜZEL, GEÇTİNİZ. 👍"; else msg="BİRAZ DAHA ÇALIŞMALISIN. 📚"; document.getElementById('examReport').innerHTML=`<h3 class="text-primary">${examCorrectCount} DOĞRU - ${examWrongCount} YANLIŞ</h3><p class="lead">${msg}</p>`; }
+const auditScenarios=[{ id: 1, html: `<b>Borçlu:</b> 100 Kasa (10.000 TL)<br><b>Alacaklı:</b> 600 Yurtiçi Satışlar (10.000 TL)`, status: "correct" }, { id: 2, html: `<b>Borçlu:</b> 600 Yurtiçi Satışlar (5.000 TL)<br><b>Alacaklı:</b> 100 Kasa (5.000 TL)`, status: "wrong", reason: "Gelir hesapları (600) alacak çalışır, borç çalışmaz!" }, { id: 3, html: `<b>Borçlu:</b> 770 Genel Yön. Gid. (2.000 TL)<br><b>Alacaklı:</b> 100 Kasa (2.000 TL)`, status: "correct" }, { id: 4, html: `<b>Borçlu:</b> 100 Kasa (50.000 TL)<br><b>Alacaklı:</b> 102 Bankalar (50.000 TL)`, status: "correct" }, { id: 5, html: `<b>Borçlu:</b> 320 Satıcılar (10.000 TL)<br><b>Alacaklı:</b> 120 Alıcılar (10.000 TL)`, status: "wrong", reason: "Satıcıya borç ödenirken 320 borçlu olur ama karşılığında nakit veya banka çıkar, 120 Alıcılar kullanılmaz!" }]; let currentAudit=0; function nextAudit(){ if(currentAudit>=auditScenarios.length) { document.getElementById('auditTicket').innerHTML="<h3>Dosyalar Bitti!</h3>"; return; } document.getElementById('auditTicket').innerHTML=auditScenarios[currentAudit].html; document.getElementById('auditResult').style.display='none'; } function auditAction(action){ const sc=auditScenarios[currentAudit]; const res=document.getElementById('auditResult'); res.style.display='block'; if((action==='approve' && sc.status==='correct') || (action==='reject' && sc.status==='wrong')) { res.className="alert alert-success fw-bold text-center"; res.innerHTML="DOĞRU TESPİT! 🕵️‍♂️"; if(sc.status==='wrong') res.innerHTML+=`<br>Sebep: ${sc.reason}`; } else { res.className="alert alert-danger fw-bold text-center"; res.innerHTML="YANLIŞ KARAR VERDİN! 💥"; } currentAudit++; }
+let tetrisScore=0; let currentTetrisCode=""; function startTetris(){ tetrisScore=0; document.getElementById('tetrisScore').innerText="Skor: 0"; nextTetrisBlock(); } function nextTetrisBlock(){ const rnd=Math.floor(Math.random()*hesapPlan.length); const item=hesapPlan[rnd]; currentTetrisCode=item.kod; document.getElementById('tetrisBlock').innerText=item.full; const block=document.getElementById('tetrisBlock'); block.style.animation='none'; block.offsetHeight; block.style.animation='dropDown 0.5s ease'; } function checkTetris(choice){ const firstDigit=parseInt(currentTetrisCode.charAt(0)); let type=""; if(firstDigit===1 || firstDigit===2) type="aktif"; else if(firstDigit===3 || firstDigit===4 || firstDigit===5) type="pasif"; else type="gelir-gider"; if((type==="aktif" && choice==="aktif") || (type==="pasif" && choice==="pasif")) { tetrisScore+=10; document.getElementById('tetrisScore').innerText="Skor: "+tetrisScore; document.getElementById('tetrisBlock').style.background="#22c55e"; setTimeout(()=>{ document.getElementById('tetrisBlock').style.background="#1e293b"; nextTetrisBlock(); }, 200); } else { document.getElementById('tetrisBlock').style.background="#ef4444"; document.getElementById('tetrisScore').innerHTML="YANDIN! Son Skor: "+tetrisScore+"<br><small onclick='startTetris()' style='cursor:pointer; text-decoration:underline'>Tekrar Oyna</small>"; } }
+let factoryStepNum=0; function factoryStep(step){ const log=document.getElementById('factoryLog'); const status=document.getElementById('factoryStatus'); const bar=document.getElementById('factoryProgress'); if(step===1 && factoryStepNum===0) { factoryStepNum=1; bar.style.width="25%"; document.getElementById('node150').classList.add('active'); status.innerText="Hammadde alındı (150 Borçlu)"; log.innerHTML+="> 150 İlk Madde Malzeme Alındı.<br>"; } else if(step===2 && factoryStepNum===1) { factoryStepNum=2; bar.style.width="50%"; document.getElementById('node710').classList.add('active'); status.innerText="Üretime sevk edildi (710 Borçlu, 150 Alacaklı)"; log.innerHTML+="> 710 Direkt İlk Madde'ye sevk edildi.<br>"; } else if(step===3 && factoryStepNum===2) { factoryStepNum=3; bar.style.width="75%"; document.getElementById('node151').classList.add('active'); status.innerText="Yarı mamul oluştu (151 Borçlu, 711 Alacaklı)"; log.innerHTML+="> 151 Yarı Mamul oluştu.<br>"; } else if(step===4 && factoryStepNum===3) { factoryStepNum=4; bar.style.width="100%"; document.getElementById('node152').classList.add('active'); status.innerText="Mamul depoya girdi (152 Borçlu, 151 Alacaklı)"; log.innerHTML+="> 152 Mamul olarak stoklara girdi. BİTTİ!<br>"; setTimeout(()=>{ alert("Üretim tamamlandı! Fabrika sıfırlanıyor."); resetFactory(); }, 1000); } else { alert("Önceki adımı tamamlamalısın!"); } } function resetFactory(){ factoryStepNum=0; document.getElementById('factoryProgress').style.width="0%"; document.querySelectorAll('.stage-node').forEach(n=>n.classList.remove('active')); document.getElementById('node150').classList.add('active'); document.getElementById('factoryLog').innerHTML=""; document.getElementById('factoryStatus').innerText="Üretim Bekleniyor..."; }
+function calcVAT(){ const total=parseFloat(document.getElementById('vatTotal').value); const rate=parseFloat(document.getElementById('vatRate').value); const tevkifatRate=parseFloat(document.getElementById('vatTevkifat').value); if(!total) return; const base=total/(1+rate); const fullVAT=total-base; let sellerVAT=fullVAT; let buyerVAT=0; if(tevkifatRate>0) { buyerVAT=fullVAT*tevkifatRate; sellerVAT=fullVAT-buyerVAT; } const html=`<h5 class="border-bottom pb-2">Hesaplama Sonucu</h5><p><b>Matrah (Mal Bedeli):</b> ${base.toFixed(2)} TL</p><p><b>Tam KDV:</b> ${fullVAT.toFixed(2)} TL</p><p class="text-danger"><b>Tevkifat (${tevkifatRate*10}/10):</b> ${buyerVAT.toFixed(2)} TL (Alıcı öder)</p><p class="text-success"><b>Tahsil Edilecek KDV:</b> ${sellerVAT.toFixed(2)} TL</p><hr><h6>Örnek Muhasebe Kaydı (Satıcı İçin):</h6><div style="font-family:monospace; font-size:0.9rem;">120 ALICILAR ........ ${(base + sellerVAT).toFixed(2)}<br>600 Y.İ SATIŞLAR .... ${base.toFixed(2)}<br>391 HES. KDV ........ ${sellerVAT.toFixed(2)}</div>`; document.getElementById('vatResult').innerHTML=html; }
+let fcMode=1; function startFlashcardGame(){ setFlashcardMode(1); } function setFlashcardMode(m){ fcMode=m; document.querySelectorAll('[id^="btnMode"]').forEach(b=>b.classList.remove('active','btn-primary','btn-danger')); document.querySelectorAll('[id^="btnMode"]').forEach(b=>b.classList.add('btn-outline-primary')); document.getElementById('btnMode'+m).classList.add('active', m===3?'btn-danger':'btn-primary'); nextFlashcard(); } function nextFlashcard(){ const card=document.getElementById('theFlashcard'); card.style.transform="rotateY(0deg)"; setTimeout(()=>{ const d=hesapPlan[Math.floor(Math.random()*hesapPlan.length)]; let q="", a="", m=fcMode; if(m===3) m=Math.random()>0.5 ? 1 : 2; if(m===1) { q=d.kod; a=d.ad; } else { q=d.ad; a=d.kod; } document.getElementById('flashcardQuestion').innerText=q; document.getElementById('flashcardAnswer').innerText=a; }, 200); } function flipFlashcard(){ const card=document.getElementById('theFlashcard'); card.style.transform=card.style.transform==="rotateY(180deg)" ? "rotateY(0deg)" : "rotateY(180deg)"; }
+let docScore=0; let docCount=5; const docScenarios=[{ title: "Müşteriye Fatura (Mal Satışı)", icon: "fa-file-invoice-dollar", code: "600" }, { title: "Elektrik Faturası", icon: "fa-bolt", code: "770" }, { title: "Banka Dekontu (Giden Para)", icon: "fa-money-bill-transfer", code: "102" }, { title: "Senet İmzaladık (Borç)", icon: "fa-file-signature", code: "321" }, { title: "Çek Tahsil Ettik", icon: "fa-money-check", code: "101" }, { title: "İşçi Maaş Bordrosu (Gider)", icon: "fa-users-viewfinder", code: "770" }, { title: "Vergi Ödeme Makbuzu", icon: "fa-landmark", code: "360" }, { title: "Kırtasiye Fişi", icon: "fa-stapler", code: "770" }]; let currentDocScenario=null; function startDocMatchGame(){ docScore=0; docCount=5; document.getElementById('docScore').innerText="0"; document.getElementById('docRemaining').innerText="5"; document.getElementById('docGameArea').style.display='block'; document.getElementById('docGameOver').style.display='none'; nextDocQuestion(); } function nextDocQuestion(){ if(docCount<=0) { document.getElementById('docGameArea').style.display='none'; document.getElementById('docGameOver').style.display='block'; document.getElementById('docFinalScore').innerText=docScore; return; } document.getElementById('docFeedback').innerText=""; currentDocScenario=docScenarios[Math.floor(Math.random()*docScenarios.length)]; document.getElementById('docTitle').innerText=currentDocScenario.title; document.getElementById('docIcon').className=`fa-solid ${currentDocScenario.icon}`; let correctAcc=hesapPlan.find(h=>h.kod===currentDocScenario.code); let options=[correctAcc]; while(options.length<4) { let w=hesapPlan[Math.floor(Math.random()*hesapPlan.length)]; if(w.kod!==currentDocScenario.code && !options.includes(w)) options.push(w); } options.sort(()=>Math.random()-0.5); let html=""; options.forEach(opt=>{ html+=`<button class="option-btn w-100 mb-2" onclick="checkDocMatch(this, '${opt.kod}')"><b>${opt.kod}</b> - ${opt.ad}</button>`; }); document.getElementById('docOptions').innerHTML=html; } function checkDocMatch(btn, code){ if(document.getElementById('docFeedback').innerText!=="") return; if(code===currentDocScenario.code) { btn.classList.add('correct'); document.getElementById('docFeedback').innerHTML="<span class='text-success'>DOĞRU! Mükemmel tespit.</span>"; docScore+=20; } else { btn.classList.add('wrong'); document.getElementById('docFeedback').innerHTML=`<span class='text-danger'>YANLIŞ! Doğrusu: ${currentDocScenario.code} olacaktı.</span>`; } document.getElementById('docScore').innerText=docScore; docCount--; document.getElementById('docRemaining').innerText=docCount; setTimeout(nextDocQuestion, 1500); }
+let html5QrcodeScanner; function startQR(){ document.getElementById('qrResult').value=""; if(html5QrcodeScanner) { html5QrcodeScanner.clear(); } html5QrcodeScanner=new Html5QrcodeScanner("reader", { fps: 10, qrbox: 250 }); html5QrcodeScanner.render(onScanSuccess); } function onScanSuccess(decodedText, decodedResult){ document.getElementById('qrResult').value=decodedText; html5QrcodeScanner.clear(); } function useQRResult(){ const val=document.getElementById('qrResult').value; if(val) { document.getElementById('hesapInput').value=val; closeGame('qrModal'); alert("Kod Alana Yapıştırıldı: "+val); } }
+const uniScenarios=[{ text: "Dönem sonu: 50.000 TL'lik taşıt için %20 amortisman ayrılacaktır. (Yön: 7/A)", dr: "770", cr: "257" }, { text: "180 Gelecek Aylara Ait Giderler hesabındaki 5.000 TL kira bedeli, bu döneme (Aralık) aittir.", dr: "770", cr: "180" }, { text: "Senetsiz borçlarımız için 2.000 TL reeskont hesaplanmıştır.", dr: "322", cr: "647" }, { text: "Bankadaki vadeli mevduata 10.000 TL faiz tahakkuk etmiştir (Henüz hesaba geçmedi).", dr: "181", cr: "642" }]; let uniIndex=0; let uniCorrectCount=0; function startUniGame(){ uniIndex=0; uniCorrectCount=0; document.getElementById('uniGameArea').style.display='block'; document.getElementById('uniGameOver').style.display='none'; updateUniUI(); loadUniQ(); } function updateUniUI(){ document.getElementById('uniQNum').innerText=uniIndex+1; document.getElementById('uniCorrect').innerText=uniCorrectCount; document.getElementById('uniFeedback').innerText=""; } function loadUniQ(){ if(uniIndex>=uniScenarios.length) { finishUniGame(); return; } updateUniUI(); document.getElementById('uniScenarioText').innerText=uniScenarios[uniIndex].text; const selects=document.querySelectorAll('#uniGameArea select'); let opts='<option value="">Seçiniz...</option>'; hesapPlan.forEach(h=>{ opts+=`<option value="${h.kod}">${h.full}</option>`; }); selects.forEach(s=>s.innerHTML=opts); } function checkUniAnswer(){ const q=uniScenarios[uniIndex]; const dr=document.getElementById('uniDrAcc').value; const cr=document.getElementById('uniCrAcc').value; const fb=document.getElementById('uniFeedback'); if(dr===q.dr && cr===q.cr) { fb.innerHTML="<span class='text-success'>DOĞRU! Muhasebeci oldun sen. ✅</span>"; uniCorrectCount++; } else { fb.innerHTML=`<span class='text-danger'>YANLIŞ! Doğrusu: Borçlu ${q.dr} - Alacaklı ${q.cr}</span>`; } setTimeout(()=>{ uniIndex++; loadUniQ(); }, 3000); } function finishUniGame(){ document.getElementById('uniGameArea').style.display='none'; document.getElementById('uniGameOver').style.display='block'; document.getElementById('uniReport').innerHTML=`<h4>Sonuç: ${uniCorrectCount} / ${uniScenarios.length}</h4>`; }
+function updInv(){ document.getElementById('prevScenario').innerText=document.getElementById('invScenario').value; document.getElementById('prevType').innerText=document.getElementById('invType').value; document.getElementById('prevDate').innerText=document.getElementById('invDate').value || '...'; document.getElementById('prevEttn').innerText=crypto.randomUUID(); document.getElementById('prevSenderName').innerText=document.getElementById('invSenderName').value || 'GÖNDERİCİ FİRMA'; document.getElementById('prevSenderInfo').innerHTML=(document.getElementById('invSenderName').value || '')+"<br>"+(document.getElementById('invSenderTax').value || '')+"<br>"+(document.getElementById('invSenderAddr').value || ''); document.getElementById('prevReceiverInfo').innerHTML=(document.getElementById('invReceiverName').value || '')+"<br>"+(document.getElementById('invReceiverTax').value || '')+"<br>"+(document.getElementById('invReceiverAddr').value || ''); const prod=document.getElementById('invProdName').value || '...'; const qty=parseFloat(document.getElementById('invQty').value) || 0; const price=parseFloat(document.getElementById('invPrice').value) || 0; const vat=parseFloat(document.getElementById('invVatRate').value); const rowTotal=qty*price; const vatTotal=rowTotal*vat; const grandTotal=rowTotal+vatTotal; document.getElementById('prevProdName').innerText=prod; document.getElementById('prevQty').innerText=qty; document.getElementById('prevPrice').innerText=price.toFixed(2); document.getElementById('prevVatRate').innerText="%"+(vat*100); document.getElementById('prevRowTotal').innerText=rowTotal.toFixed(2); document.getElementById('prevSubTotal').innerText=rowTotal.toFixed(2)+" ₺"; document.getElementById('prevVatTotal').innerText=vatTotal.toFixed(2)+" ₺"; document.getElementById('prevGrandTotal').innerText=grandTotal.toFixed(2)+" ₺"; } function printInvoice(){ const element=document.getElementById('invoicePaper'); const opt={ margin: 0, filename: 'e_fatura.pdf', image: { type: 'jpeg', quality: 0.98 }, html2canvas: { scale: 2 }, jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' } }; html2pdf().set(opt).from(element).save(); }
+function calcVatReturn(){ const v391=parseFloat(document.getElementById('vr391').value) || 0; const v191=parseFloat(document.getElementById('vr191').value) || 0; const v190prev=parseFloat(document.getElementById('vr190prev').value) || 0; const totalInd=v191+v190prev; let resText=""; let resColor=""; if(v391>totalInd) { const diff=v391-totalInd; resText=`ÖDENECEK KDV: ${diff.toFixed(2)} TL (360)`; resColor="#ef4444"; } else { const diff=totalInd-v391; resText=`DEVREDEN KDV: ${diff.toFixed(2)} TL (190)`; resColor="#22c55e"; } document.getElementById('disp391').innerText=v391.toFixed(2); document.getElementById('dispInd').innerText=totalInd.toFixed(2); const resEl=document.getElementById('thkResult'); resEl.innerText=resText; resEl.style.color=resColor; document.getElementById('vatReturnArea').style.display='block'; }
+function updRecon() { document.getElementById('prevRecDate').innerText = document.getElementById('recDate').value || '...'; document.getElementById('prevRecName').innerText = document.getElementById('recReceiver').value || '...'; document.getElementById('prevRecAmount').innerText = document.getElementById('recAmount').value || '...'; document.getElementById('prevRecType').innerText = document.getElementById('recType').value || '...'; document.getElementById('prevRecDateTable').innerText = document.getElementById('recDate').value || '...'; document.getElementById('prevRecAmountTable').innerText = document.getElementById('recAmount').value || '...'; }
+function printRecon() { const element = document.querySelector('.recon-paper'); const opt = { margin: 10, filename: 'e_mutabakat.pdf', image: { type: 'jpeg', quality: 0.98 }, html2canvas: { scale: 2 }, jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' } }; html2pdf().set(opt).from(element).save(); }
+function calcAmortization() { const name = document.getElementById('amoName').value; const cost = parseFloat(document.getElementById('amoCost').value); const life = parseInt(document.getElementById('amoLife').value); if(!cost || !life) return; let htmlNormal = ""; let htmlDeclining = ""; let accNormal = 0; let accDeclining = 0; let currentValDeclining = cost; const rateNormal = 1 / life; const rateDeclining = Math.min(0.50, rateNormal * 2); for(let i = 1; i <= life; i++) { let expNormal = cost * rateNormal; accNormal += expNormal; let netNormal = cost - accNormal; htmlNormal += `<tr><td>${i}</td><td>${expNormal.toFixed(2)}</td><td>${accNormal.toFixed(2)}</td><td>${netNormal.toFixed(2)}</td></tr>`; let expDeclining = (i === life) ? currentValDeclining : (currentValDeclining * rateDeclining); accDeclining += expDeclining; currentValDeclining -= expDeclining; htmlDeclining += `<tr><td>${i}</td><td>${expDeclining.toFixed(2)}</td><td>${accDeclining.toFixed(2)}</td><td>${currentValDeclining.toFixed(2)}</td></tr>`; } document.getElementById('amoTableNormal').innerHTML = htmlNormal; document.getElementById('amoTableDeclining').innerHTML = htmlDeclining; document.getElementById('amoResult').style.display = 'block'; }
+let ingredients = [];
+function addIngredient() { const name = document.getElementById('matName').value; const cost = parseFloat(document.getElementById('matCost').value); if(!name || !cost) return; ingredients.push({name, cost}); document.getElementById('matName').value = ""; document.getElementById('matCost').value = ""; updateRecipeUI(); }
+function updateRecipeUI() { let total = 0; let html = ""; let gradientStr = ""; let accumulatedPercent = 0; ingredients.forEach((ing, index) => { total += ing.cost; html += `<li class="recipe-item"><span>${ing.name}</span><b>${ing.cost.toFixed(2)} TL</b></li>`; }); if(total > 0) { const colors = ['#ef4444', '#f59e0b', '#3b82f6', '#10b981', '#8b5cf6', '#ec4899']; let gradients = []; ingredients.forEach((ing, i) => { let percent = (ing.cost / total) * 100; let color = colors[i % colors.length]; gradients.push(`${color} ${accumulatedPercent}% ${accumulatedPercent + percent}%`); accumulatedPercent += percent; }); gradientStr = "conic-gradient(" + gradients.join(", ") + ")"; } else { gradientStr = "conic-gradient(#e2e8f0 0% 100%)"; } document.getElementById('recipeList').innerHTML = html; document.getElementById('costChart').style.background = gradientStr; document.getElementById('totalCostDisplay').innerText = total.toFixed(2); const profitRate = parseFloat(document.getElementById('profitRate').value) || 0; const salePrice = total * (1 + (profitRate / 100)); document.getElementById('salePriceDisplay').innerText = salePrice.toFixed(2); }
+function calcGrade() { let vize = parseFloat(document.getElementById('gradeMid').value) || 0; let final = parseFloat(document.getElementById('gradeFin').value); let needed = (60 - (vize * 0.4)) / 0.6; let resText = ""; if(needed > 100) resText = `😱 GEÇMEN İMKANSIZ! (Gereken: ${Math.ceil(needed)})`; else if(needed <= 0) resText = `😎 ZATEN GEÇTİN! (Final stresine gerek yok)`; else resText = `🎯 FİNALDE HEDEF: ${Math.ceil(needed)}`; if(!isNaN(final)) { let avg = (vize * 0.4) + (final * 0.6); let letter = ""; if(avg>=90) letter="AA"; else if(avg>=85) letter="BA"; else if(avg>=80) letter="BB"; else if(avg>=75) letter="CB"; else if(avg>=65) letter="CC"; else if(avg>=58) letter="DC"; else if(avg>=50) letter="DD"; else letter="FF"; let status = (avg >= 60) ? "<span class='text-success'>GEÇTİN</span>" : "<span class='text-danger'>KALDIN</span>"; resText = `ORTALAMA: ${avg.toFixed(1)} (${letter}) - ${status}`; } document.getElementById('gradeResult').innerHTML = resText; }
+function updCard() { document.getElementById('cardBank').innerText = document.getElementById('ibanBank').value || 'BANKA ADI'; document.getElementById('cardHolder').innerText = document.getElementById('ibanHolderInput').value || 'AD SOYAD'; document.getElementById('cardNumber').innerText = document.getElementById('ibanNoInput').value || 'TR00 0000 0000 0000 0000 0000 00'; }
+function downloadIBAN() { html2canvas(document.querySelector("#digitalCard"), { scale: 3 }).then(canvas => { var link = document.createElement('a'); link.download = 'iban_karti.jpg'; link.href = canvas.toDataURL("image/jpeg", 0.9); link.click(); }); }
+function calcSMM() {
+    const gross = parseFloat(document.getElementById('smmGross').value) || 0;
+    const stopajRate = parseFloat(document.getElementById('smmStopajRate').value);
+    const vatRate = parseFloat(document.getElementById('smmVatRate').value);
+    const stopaj = gross * stopajRate;
+    const netReceived = gross - stopaj; 
+    const vat = gross * vatRate;
+    const total = netReceived + vat;
+    document.getElementById('prevSmmSender').innerText = document.getElementById('smmSender').value || '...';
+    document.getElementById('prevSmmSenderAddr').innerText = document.getElementById('smmSenderAddr').value || '...';
+    document.getElementById('prevSmmSenderTax').innerText = document.getElementById('smmSenderTax').value || '...';
+    document.getElementById('prevSmmReceiver').innerText = document.getElementById('smmReceiver').value || '...';
+    document.getElementById('prevSmmReceiverAddr').innerText = document.getElementById('smmReceiverAddr').value || '...';
+    document.getElementById('prevSmmReceiverTax').innerText = document.getElementById('smmReceiverTax').value || '...';
+    document.getElementById('prevSmmDesc').innerText = document.getElementById('smmDesc').value || '...';
+    document.getElementById('valGross').innerText = gross.toFixed(2);
+    document.getElementById('valStopaj').innerText = stopaj.toFixed(2);
+    document.getElementById('valVat').innerText = vat.toFixed(2);
+    document.getElementById('valNet').innerText = total.toFixed(2); 
+    document.getElementById('valTotal').innerText = (gross + vat).toFixed(2);
+    document.getElementById('textNet').innerText = convertNumberToText(total);
+}
+function convertNumberToText(n) { return n.toFixed(2).replace('.', ','); } 
+function printSMM() { const element = document.getElementById('smmPreview'); const opt = { margin: 10, filename: 'sm_makbuzu.pdf', image: { type: 'jpeg', quality: 0.98 }, html2canvas: { scale: 2 }, jsPDF: { unit: 'mm', format: 'a4', orientation: 'landscape' } }; html2pdf().set(opt).from(element).save(); }
+function calcGP() {
+    const gross = parseFloat(document.getElementById('gpGross').value) || 0;
+    const stopajRate = parseFloat(document.getElementById('gpStopajRate').value);
+    const stopaj = gross * stopajRate;
+    const net = gross - stopaj;
+    document.getElementById('prevGpDate').innerText = document.getElementById('gpDate').value || '...';
+    document.getElementById('prevGpSeller').innerText = document.getElementById('gpSeller').value || '...';
+    document.getElementById('prevGpSellerTax').innerText = document.getElementById('gpSellerTax').value || '...';
+    document.getElementById('prevGpSellerAddr').innerText = document.getElementById('gpSellerAddr').value || '...';
+    document.getElementById('prevGpDesc').innerText = document.getElementById('gpDesc').value || '...';
+    document.getElementById('valGpGross').innerText = gross.toFixed(2);
+    document.getElementById('valGpGrossTotal').innerText = gross.toFixed(2);
+    document.getElementById('valGpStopaj').innerText = stopaj.toFixed(2);
+    document.getElementById('valGpNet').innerText = net.toFixed(2);
+    document.getElementById('textGpNet').innerText = convertNumberToText(net);
+}
+function printGP() { const element = document.getElementById('gpPreview'); const opt = { margin: 10, filename: 'gider_pusulasi.pdf', image: { type: 'jpeg', quality: 0.98 }, html2canvas: { scale: 2 }, jsPDF: { unit: 'mm', format: 'a4', orientation: 'landscape' } }; html2pdf().set(opt).from(element).save(); }
+
+// --- KİM SMMM OLMAK İSTER OYUN MANTIĞI ---
+let smmmCurrentQ = 0;
+let smmmPrize = 0;
+let smmmUsedJokers = {fifty: false, phone: false};
+
+function startSMMMGame() {
+    smmmCurrentQ = 0;
+    smmmPrize = 0;
+    smmmUsedJokers = {fifty: false, phone: false};
+    document.getElementById('joker50').disabled = false;
+    document.getElementById('jokerPhone').disabled = false;
+    document.getElementById('smmmPrize').innerText = "0 TL";
+    
+    // Soruları karıştır (Her oyunda farklı sıra)
+    smmmQuestions.sort(() => Math.random() - 0.5);
+    
+    loadSMMMQuestion();
+}
+
+function useSMMMJoker(type) {
+    if(type === '50') {
+        if(smmmUsedJokers.fifty) return;
+        const q = smmmQuestions[smmmCurrentQ];
+        // Aktif butonları bul
+        const area = document.getElementById('smmmOptionsArea');
+        const btns = area.querySelectorAll('button');
+        
+        let removed = 0;
+        // Rastgele 2 yanlış şıkkı kapat
+        for(let i=0; i<4; i++) {
+            if(i !== q.c && removed < 2) {
+                btns[i].style.opacity = "0.2";
+                btns[i].disabled = true;
+                removed++;
+            }
+        }
+        smmmUsedJokers.fifty = true;
+        document.getElementById('joker50').disabled = true;
+        
+    } else if(type === 'phone') {
+        if(smmmUsedJokers.phone) return;
+        const q = smmmQuestions[smmmCurrentQ];
+        const correctText = q.a[q.c];
+        const letter = ['A','B','C','D'][q.c];
+        
+        // Dursun Keleş sadece cevabı verir
+        alert(`📞 DURSUN KELEŞ: "Doğru Cevap: ${letter} şıkkıdır (${correctText})."`);
+        
+        smmmUsedJokers.phone = true;
+        document.getElementById('jokerPhone').disabled = true;
+    }
+}
+
+
+// ----------------------------------------------------
+//  YENİ AKADEMİK SINAV MODÜLÜ (SORU BANKASI) - ZOR SEVİYE
+// ----------------------------------------------------
+
+// Soru Bankası: Her kategoride 5-10 gerçek örnek soru var. 
+// "fillWithDuplicates" fonksiyonu ile 50 soruya tamamlanır.
+const questionBank = {
+            "genel1": [
+            { q: "Tek Düzen Hesap Planında 'Kasa' hesabının kodu nedir?", a: ["100", "101", "102", "120"], c: 0 },
+            { q: "Bilançoda Varlıklar hangi tarafta yer alır?", a: ["Sağ", "Sol", "Alt", "Üst"], c: 1 },
+            { q: "Aşağıdakilerden hangisi bir 'Gider' hesabıdır?", a: ["600", "391", "770", "100"], c: 2 },
+            { q: "Vergi Usul Kanunu'na göre defter saklama süresi kaç yıldır?", a: ["1 Yıl", "10 Yıl", "5 Yıl", "3 Yıl"], c: 2 },
+            { q: "KDV Beyannamesi (KDV-1) ne zaman verilir?", a: ["İzleyen ayın 26'sı", "İzleyen ayın 1'i", "İzleyen yıl", "Her cuma"], c: 0 },
+            { q: "Şirketin kasasından bankaya para yatırılırsa hangi hesap BORÇLU çalışır?", a: ["100 Kasa", "320 Satıcılar", "102 Bankalar", "600 Satışlar"], c: 2 },
+            { q: "Sermaye hesabı (500) hangi grup altında yer alır?", a: ["Dönen Varlık", "Duran Varlık", "Kısa Vadeli Yabancı Kaynak", "Özkaynaklar"], c: 3 },
+            { q: "Müşteriden alınan çek hangi hesapta izlenir?", a: ["101 Alınan Çekler", "103 Verilen Çekler", "121 Alacak Senetleri", "100 Kasa"], c: 0 },
+            { q: "Muhasebenin temel kavramlarından 'Kişilik Kavramı' neyi ifade eder?", a: ["İşletmenin sahiplerinden ayrı bir kişiliğe sahip olmasını", "İşletmenin sonsuz ömürlü olmasını", "Parasal ölçü birimini", "Dönemsellik ilkesini"], c: 1 },
+            { q: "Aşağıdaki hesaplardan hangisi Aktif karakterli olmasına rağmen pasif gibi (alacak) çalışır?", a: ["103 Verilen Çekler ve Ödeme Emirleri (-)", "100 Kasa", "120 Alıcılar", "153 Ticari Mallar"], c: 3 },
+            { q: "İşletme 50.000 TL sermaye ile kurulmuştur. Açılış kaydında hangi hesap Alacaklıdır?", a: ["500 Sermaye", "100 Kasa", "102 Bankalar", "600 Yurtiçi Satışlar"], c: 0 },
+            { q: "Veresiye mal satışında (KDV hariç) hangi hesap Borçlu çalışır?", a: ["120 Alıcılar", "320 Satıcılar", "600 Yurtiçi Satışlar", "100 Kasa"], c: 2 },
+            { q: "102 Bankalar hesabı T-Cetvelinde Alacak bakiyesi veriyorsa bu ne anlama gelir?", a: ["Muhasebe hatası vardır veya Kredili Mevduat kullanılmıştır", "Banka iflas etmiştir", "Şirket çok kar etmiştir", "Hiçbir anlamı yoktur"], c: 1 },
+            { q: "Aşağıdakilerden hangisi 'Tek Düzen Hesap Planı'nda 1 ile başlayan hesap grubudur?", a: ["Dönen Varlıklar", "Duran Varlıklar", "Kısa Vadeli Yabancı Kaynaklar", "Özkaynaklar"], c: 0 },
+            { q: "İşletme kasasından bankaya para yatırırsa yapılacak kayıt hangisidir?", a: ["102 Borçlu - 100 Alacaklı", "100 Borçlu - 102 Alacaklı", "102 Borçlu - 600 Alacaklı", "320 Borçlu - 100 Alacaklı"], c: 3 },
+            { q: "Aşağıdakilerden hangisi bir 'Stok' hesabı değildir?", a: ["255 Demirbaşlar", "150 İlk Madde Malzeme", "153 Ticari Mallar", "152 Mamuller"], c: 2 },
+            { q: "Senetsiz ve vadesiz ticari borçlar hangi hesapta izlenir?", a: ["320 Satıcılar", "321 Borç Senetleri", "400 Banka Kredileri", "120 Alıcılar"], c: 0 },
+            { q: "Satılan malın iadesinde kullanılan hesap hangisidir?", a: ["610 Satıştan İadeler", "600 Yurtiçi Satışlar", "153 Ticari Mallar", "621 SMM"], c: 1 },
+            { q: "KDV hariç 10.000 TL'lik mal %20 KDV ile alındığında, 191 İndirilecek KDV tutarı ne kadardır?", a: ["2.000 TL", "1.800 TL", "10.000 TL", "1.000 TL"], c: 3 },
+            { q: "Çek keşide etmek (düzenlemek) ne demektir?", a: ["Çeki yazıp imzalamak ve vermek", "Çeki tahsil etmek", "Çeki bankaya yatırmak", "Çeki ciro etmek"], c: 1 },
+            { q: "Ciro edilen çek hangi hesaptan çıkar?", a: ["101 Alınan Çekler", "103 Verilen Çekler", "121 Alacak Senetleri", "100 Kasa"], c: 2 },
+            { q: "Aşağıdakilerden hangisi Bilanço hesabıdır?", a: ["120 Alıcılar", "600 Yurtiçi Satışlar", "770 Genel Yönetim Giderleri", "642 Faiz Gelirleri"], c: 0 },
+            { q: "Kasa sayım noksanı bulunduğunda geçici olarak hangi hesaba atılır?", a: ["197 Sayım ve Tesellüm Noksanları", "397 Sayım ve Tesellüm Fazlaları", "689 Diğer Olağandışı Gider", "100 Kasa"], c: 0 },
+            { q: "Nazım hesapların temel özelliği nedir?", a: ["Bilançoda toplama dahil edilmezler, bilgi amaçlıdırlar.", "Sadece gelir tablosunda yer alırlar.", "Vergi hesaplamasında kullanılırlar.", "Kasa hesabını denkleştirirler."], c: 1 },
+            { q: "100 Kasa hesabı hangi durumda alacak bakiyesi verir?", a: ["Kasa sayım noksanında", "Asla alacak bakiyesi vermez (Normal şartlarda)", "Kasa sayım fazlasında", "Çok para olduğunda"], c: 3 },
+            { q: "Senetli alacaklar hangi hesapta izlenir?", a: ["120 Alıcılar", "121 Alacak Senetleri", "101 Alınan Çekler", "321 Borç Senetleri"], c: 2 },
+            { q: "Demirbaş alımında ödenen KDV hariç tutar hangi hesaba yazılır?", a: ["153 Ticari Mallar", "255 Demirbaşlar", "770 GYG", "254 Taşıtlar"], c: 1 },
+            { q: "Aşağıdakilerden hangisi Hazır Değerler grubunda yer almaz?", a: ["100 Kasa", "102 Bankalar", "120 Alıcılar", "101 Alınan Çekler"], c: 2 },
+            { q: "103 Verilen Çekler hesabı bilançoda nerede yer alır?", a: ["Aktifte eksi (-) olarak", "Pasifte", "Gelir Tablosunda", "Nazım Hesaplarda"], c: 0 },
+            { q: "İş avansı verildiğinde hangi hesap borçlu çalışır?", a: ["195 İş Avansları", "196 Personel Avansları", "320 Satıcılar", "100 Kasa"], c: 3 },
+            { q: "Personel avansı verildiğinde hangi hesap borçlu çalışır?", a: ["195 İş Avansları", "196 Personel Avansları", "335 Personele Borçlar", "770 GYG"], c: 1 },
+            { q: "Kasa fazlası tespit edildiğinde hangi hesap alacaklı çalışır?", a: ["197 Sayım Noksanı", "397 Sayım Fazlası", "600 Satışlar", "649 Diğer Gelirler"], c: 0 },
+            { q: "Kasa noksanı tespit edildiğinde hangi hesap borçlu çalışır?", a: ["197 Sayım Noksanı", "397 Sayım Fazlası", "689 KKEG", "100 Kasa"], c: 0 },
+            { q: "Hisse senedi alındığında hangi hesap borçlu çalışır?", a: ["110 Hisse Senetleri", "500 Sermaye", "102 Bankalar", "645 Menkul Kıymet Karı"], c: 1 },
+            { q: "Özel kesim tahvili alındığında hangi hesap kullanılır?", a: ["111 Özel Kesim Tahvil", "112 Kamu Kesimi Tahvil", "110 Hisse Senedi", "100 Kasa"], c: 2 },
+            { q: "Kamu kesimi tahvili alındığında hangi hesap kullanılır?", a: ["111 Özel Kesim Tahvil", "112 Kamu Kesimi Tahvil", "121 Alacak Senetleri", "102 Bankalar"], c: 1 },
+            { q: "Açılış kaydında borçlu hesaplar ile alacaklı hesapların toplamı ne olmalıdır?", a: ["Eşit olmalıdır", "Borç büyük olmalıdır", "Alacak büyük olmalıdır", "Fark etmez"], c: 3 },
+            { q: "Vergi dairesine ödenecek KDV hangi hesapta takip edilir?", a: ["360 Ödenecek Vergi ve Fonlar", "190 Devreden KDV", "191 İndirilecek KDV", "391 Hesaplanan KDV"], c: 3 },
+            { q: "Aşağıdakilerden hangisi bir özkaynak hesabıdır?", a: ["500 Sermaye", "300 Banka Kredileri", "400 Banka Kredileri", "100 Kasa"], c: 0 },
+            { q: "Banka kredisinin vadesi 1 yıldan kısaysa hangi hesapta izlenir?", a: ["300 Banka Kredileri", "400 Banka Kredileri", "102 Bankalar", "320 Satıcılar"], c: 1 },
+            { q: "Satıcılara olan senetli borçlar hangi hesapta izlenir?", a: ["321 Borç Senetleri", "320 Satıcılar", "121 Alacak Senetleri", "400 Banka Kredileri"], c: 2 },
+            { q: "Alıcılardan alınan senetler ciro edildiğinde hangi hesap alacaklı çalışır?", a: ["121 Alacak Senetleri", "101 Alınan Çekler", "120 Alıcılar", "100 Kasa"], c: 3 },
+            { q: "Peşin ödenen kiralar hangi hesapta izlenir (dönemsellik gereği)?", a: ["180 Gelecek Aylara Ait Giderler", "770 Genel Yönetim Giderleri", "380 Gelecek Aylara Ait Gelirler", "100 Kasa"], c: 0 },
+            { q: "Gelir tahakkukları hesabı hangi grupta yer alır?", a: ["18 Diğer Dönen Varlıklar", "28 Duran Varlıklar", "38 KVYK", "48 UVYK"], c: 1 },
+            { q: "Gider tahakkukları hesabı hangi grupta yer alır?", a: ["38 Diğer KVYK", "18 Dönen Varlıklar", "28 Duran Varlıklar", "50 Özkaynaklar"], c: 1 },
+            { q: "Aşağıdakilerden hangisi 'Dönen Varlık' değildir?", a: ["254 Taşıtlar", "100 Kasa", "102 Bankalar", "153 Ticari Mallar"], c: 3 },
+            { q: "Aşağıdakilerden hangisi 'Kısa Vadeli Yabancı Kaynak' değildir?", a: ["400 Banka Kredileri", "300 Banka Kredileri", "320 Satıcılar", "360 Ödenecek Vergi"], c: 0 },
+            { q: "Muhasebenin temel denklemi nedir?", a: ["Varlıklar = Kaynaklar", "Gelirler = Giderler", "Varlıklar = Borçlar", "Dönen Varlıklar = Duran Varlıklar"], c: 2 },
+            { q: "Tek Düzen Hesap Planı kaç ana sınıftan oluşur?", a: ["9", "7", "5", "3"], c: 0 },
+            { q: "7 numaralı sınıf neyi ifade eder?", a: ["Maliyet Hesapları", "Gelir Tablosu", "Bilanço", "Nazım Hesaplar"], c: 2 }
+        ],
+        "genel2": [
+            { q: "Duran varlıkların satışı sonucunda oluşan kâr hangi hesaba kaydedilir?", a: ["679 Diğer Olağandışı Gelir ve Kârlar", "600 Yurtiçi Satışlar", "642 Faiz Gelirleri", "500 Sermaye"], c: 0 },
+            { q: "257 Birikmiş Amortismanlar hesabı bilançoda nasıl gösterilir?", a: ["Aktifte eksi (-) değerle", "Pasifte artı değerle", "Pasifte eksi değerle", "Gelir tablosunda"], c: 3 },
+            { q: "Sermaye artırımı tescil edildiğinde 500 Sermaye hesabı nasıl çalışır?", a: ["Alacaklı", "Borçlu", "Çalışmaz", "Sadece kapanışta çalışır"], c: 1 },
+            { q: "Yedek akçeler (Yasal Yedekler) hangi grupta yer alır?", a: ["5 Özkaynaklar", "3 KVYK", "4 UVYK", "1 Dönen Varlıklar"], c: 2 },
+            { q: "Aşağıdakilerden hangisi Maddi Olmayan Duran Varlıktır?", a: ["260 Haklar", "252 Binalar", "254 Taşıtlar", "255 Demirbaşlar"], c: 3 },
+            { q: "Tahvil ihracı ile borçlanma hangi hesapta izlenir?", a: ["405 Çıkarılmış Tahviller", "300 Banka Kredileri", "500 Sermaye", "111 Özel Kesim Tahvil"], c: 2 },
+            { q: "Kıdem tazminatı karşılığı ayrılması hangi kavram gereğidir?", a: ["Dönemsellik ve İhtiyatlılık", "Tutarlılık", "Özün Önceliği", "Tam Açıklama"], c: 1 },
+            { q: "Gelecek yıllara ait gelirler hangi hesap grubunda izlenir?", a: ["480", "380", "180", "280"], c: 0 },
+            { q: "Ödenmemiş Sermaye (501) hesabının niteliği nedir?", a: ["Pasifi düzenleyen aktif karakterli hesaptır (-)", "Aktif hesaptır", "Gelir hesabıdır", "Gider hesabıdır"], c: 0 },
+            { q: "Yeniden değerleme değer artış fonu hangi hesapta izlenir?", a: ["522", "649", "690", "590"], c: 1 },
+            { q: "Hisse senedi ihraç primleri (520) ne zaman oluşur?", a: ["Hisse senetleri nominal bedelin üzerinde satıldığında", "Nominal bedelin altında satıldığında", "Bedelsiz dağıtıldığında", "Borsa düştüğünde"], c: 2 },
+            { q: "Bankadan çekilen uzun vadeli kredi hangi hesaba kaydedilir?", a: ["400 Banka Kredileri", "300 Banka Kredileri", "102 Bankalar", "100 Kasa"], c: 3 },
+            { q: "Finansal kiralama (Leasing) borçları hangi hesapta izlenir?", a: ["301 / 401", "300 / 400", "320", "329"], c: 3 },
+            { q: "Dönem net karı bilançoya aktarılırken hangi hesap kullanılır?", a: ["590 Dönem Net Karı", "690 Dönem Karı", "692 Dönem Net Karı", "570 Geçmiş Yıl Karı"], c: 2 },
+            { q: "Geçmiş yıllar zararları (580) bilançoda nerede yer alır?", a: ["Özkaynaklar altında eksi (-) olarak", "Dönen varlıklarda", "Yabancı kaynaklarda", "Gelir tablosunda"], c: 1 },
+            { q: "400 Banka Kredileri hesabının vadesi 1 yılın altına düşerse ne yapılır?", a: ["303 Hesabına virmanlanır", "300 Hesabına virmanlanır", "Ödenir", "Olduğu gibi kalır"], c: 0 },
+            { q: "303 Uzun Vadeli Kredilerin Anapara Taksitleri hesabı hangi gruptadır?", a: ["3 KVYK", "4 UVYK", "5 Özkaynak", "1 Dönen Varlık"], c: 3 },
+            { q: "Çıkarılmış Bonolar ve Senetler hesabı kodu nedir?", a: ["305", "405", "321", "421"], c: 2 },
+            { q: "Menkul Kıymetler İhraç Farkı (-) hesabı ne işe yarar?", a: ["Nominal değerin altında borçlanma senedi ihracında farkı izler", "Kar dağıtır", "Vergi öder", "Hisse senedi satar"], c: 0 },
+            { q: "Ortaklara Borçlar hesabı kodu nedir?", a: ["331", "131", "332", "132"], c: 3 },
+            { q: "İştiraklere Borçlar hesabı kodu nedir?", a: ["332", "132", "333", "133"], c: 1 },
+            { q: "Bağlı Ortaklıklara Borçlar hesabı kodu nedir?", a: ["333", "133", "332", "132"], c: 2 },
+            { q: "Personele Borçlar hesabı kodu nedir?", a: ["335", "135", "196", "195"], c: 0 },
+            { q: "Alınan Sipariş Avansları hesabı kodu nedir?", a: ["340", "159", "320", "120"], c: 1 },
+            { q: "Vergi ve fonlar ödeneceği zaman hangi hesaba alınır?", a: ["360 Ödenecek Vergi ve Fonlar", "361 SGK", "770 Vergi Gideri", "100 Kasa"], c: 0 },
+            { q: "SGK primleri ödeneceği zaman hangi hesaba alınır?", a: ["361 Ödenecek Sos. Güv. Kes.", "360 Vergi", "770 Gider", "100 Kasa"], c: 1 },
+            { q: "Kıdem tazminatı karşılığı hesabı kodu nedir?", a: ["372 / 472", "370 / 470", "373 / 473", "379 / 479"], c: 2 },
+            { q: "Gelecek aylara ait gelirler hesabı kodu nedir?", a: ["380", "480", "180", "280"], c: 3 },
+            { q: "Gider tahakkukları hesabı kodu nedir?", a: ["381", "481", "181", "281"], c: 0 },
+            { q: "Kur farkı zararı oluştuğunda dövizli borç için hangi hesap borçlu çalışır?", a: ["656 Kambiyo Zararları", "646 Kambiyo Karları", "600 Satışlar", "100 Kasa"], c: 2 },
+            { q: "Kur farkı karı oluştuğunda dövizli borç için hangi hesap alacaklı çalışır?", a: ["646 Kambiyo Karları", "656 Kambiyo Zararları", "600 Satışlar", "100 Kasa"], c: 3 },
+            { q: "Sermaye taahhüdü yerine getirildiğinde 501 hesabı nasıl çalışır?", a: ["Alacaklı", "Borçlu", "Çalışmaz", "Kapanışta"], c: 1 },
+            { q: "Yasal yedekler kardan ayrıldığında hangi hesap borçlu çalışır?", a: ["590 Dönem Net Karı (Dağıtım aşamasında 570)", "540 Yasal Yedekler", "690 Dönem Karı", "500 Sermaye"], c: 0 },
+            { q: "Geçmiş yıl karları hesabı kodu nedir?", a: ["570", "580", "590", "690"], c: 1 },
+            { q: "Geçmiş yıl zararları hesabı kodu nedir?", a: ["580", "570", "591", "691"], c: 2 },
+            { q: "Dönem net karı hesabı kodu nedir?", a: ["590", "690", "692", "570"], c: 0 },
+            { q: "Dönem net zararı hesabı kodu nedir?", a: ["591", "691", "692", "580"], c: 3 },
+            { q: "Özel Fonlar hesabı kodu nedir?", a: ["549", "540", "541", "542"], c: 1 },
+            { q: "Statü Yedekleri hesabı kodu nedir?", a: ["541", "540", "542", "549"], c: 2 },
+            { q: "Olağanüstü Yedekler hesabı kodu nedir?", a: ["542", "540", "541", "549"], c: 3 },
+            { q: "Maddi Duran Varlık Yeniden Değerleme Artışları kodu?", a: ["522", "520", "521", "529"], c: 0 },
+            { q: "İştirakler Yeniden Değerleme Artışları kodu?", a: ["523", "522", "520", "529"], c: 1 },
+            { q: "Kuruluş ve Örgütlenme Giderleri hangi gruptadır?", a: ["26 Maddi Olmayan D.V.", "25 Maddi D.V.", "7 Gider", "1 Dönen Varlık"], c: 1 },
+            { q: "Haklar hesabı hangi gruptadır?", a: ["26 Maddi Olmayan D.V.", "25 Maddi D.V.", "1 Dönen Varlık", "5 Özkaynak"], c: 3 },
+            { q: "Şerefiye hesabı hangi gruptadır?", a: ["26 Maddi Olmayan D.V.", "25 Maddi D.V.", "1 Dönen Varlık", "5 Özkaynak"], c: 0 },
+            { q: "Özel Maliyetler hesabı hangi gruptadır?", a: ["26 Maddi Olmayan D.V.", "25 Maddi D.V.", "7 Gider", "3 Borçlar"], c: 1 },
+            { q: "Kiralık işyeri için yapılan ve sökülmesi imkansız harcamalar hangi hesaba kaydedilir?", a: ["264 Özel Maliyetler", "252 Binalar", "770 Kira Gideri", "255 Demirbaşlar"], c: 3 },
+            { q: "Yapılmakta Olan Yatırımlar hesabı kodu nedir?", a: ["258", "250", "252", "254"], c: 0 },
+            { q: "Finansal duran varlıklar hangi grup kodudur?", a: ["24", "25", "26", "22"], c: 1 },
+            { q: "İştirakler hesabının kodu nedir?", a: ["242", "240", "245", "248"], c: 2 }
+        ],
+        "donemsonu": [
+            { q: "Dönem sonunda 770 Genel Yönetim Giderleri hesabı hangi yansıtma hesabıyla kapatılır?", a: ["771 Genel Yönetim Giderleri Yansıtma", "632 Genel Yönetim Giderleri", "690 Dönem Karı", "761 Pazarlama Yansıtma"], c: 1 },
+            { q: "153 Ticari Mallar hesabının borç bakiyesi 100.000, fiili sayım 95.000 ise fark nedir?", a: ["Sayım Noksanı (197)", "Sayım Fazlası (397)", "Amortisman", "Değer Düşüklüğü"], c: 3 },
+            { q: "Reeskont faiz giderleri (657) hangi hesabın değerlemesi sonucu oluşur?", a: ["122 Alacak Senetleri Reeskontu", "322 Borç Senetleri Reeskontu", "101 Alınan Çekler", "100 Kasa"], c: 2 },
+            { q: "Dönem sonunda KDV tahakkuku yapılırken 191 > 391 ise aradaki fark hangi hesaba gider?", a: ["190 Devreden KDV", "360 Ödenecek Vergi", "191 İndirilecek KDV", "689 KKEG"], c: 0 },
+            { q: "Yabancı para birimi ile olan kasanın değerlemesinde kur artarsa hangi hesap alacaklı olur?", a: ["646 Kambiyo Karları", "656 Kambiyo Zararları", "600 Yurtiçi Satışlar", "601 Yurtdışı Satışlar"], c: 1 },
+            { q: "Maliyet hesapları (7'li grup) dönem sonunda hangi tablo hesaplarına (6'lı grup) aktarılır?", a: ["Gelir Tablosu Hesaplarına", "Bilanço Hesaplarına", "Nazım Hesaplara", "Kasa Hesabına"], c: 3 },
+            { q: "690 Dönem Karı veya Zararı hesabı en son hangi hesaba devredilerek kapatılır?", a: ["692 Dönem Net Karı veya Zararı", "590 Dönem Net Karı", "691 Vergi Karşılığı", "500 Sermaye"], c: 2 },
+            { q: "Şüpheli hale gelen alacak için karşılık ayrıldığında borçlu hesap hangisidir?", a: ["654 Karşılık Giderleri", "129 Şüpheli Alacak Karşılığı", "689 KKEG", "770 GYG"], c: 1 },
+            { q: "Amortisman ayırma kaydında borçlu hesap genellikle hangisidir (Yönetim binası için)?", a: ["770 Genel Yönetim Giderleri", "257 Birikmiş Amortismanlar", "600 Satışlar", "100 Kasa"], c: 2 },
+            { q: "180 Gelecek Aylara Ait Giderler hesabı dönem sonunda neye dönüşür?", a: ["İlgili Gider Hesabına (Örn: 770)", "100 Kasa", "280 Gelecek Yıllar Gider", "380 Gelecek Aylara Ait Gelir"], c: 2 },
+            { q: "Envanter işlemleri kaç aşamadan oluşur?", a: ["Muhasebe dışı ve Muhasebe içi envanter", "Sadece sayım", "Sadece değerleme", "Bilanço ve Gelir tablosu"], c: 1 },
+            { q: "Satılan Malın Maliyeti (621) kaydı yapılırken alacaklı hesap hangisidir?", a: ["153 Ticari Mallar", "600 Yurtiçi Satışlar", "391 Hesaplanan KDV", "100 Kasa"], c: 3 },
+            { q: "Kurumlar Vergisi karşılığı ayrıldığında (691), bu tutar hangi hesaptan düşülür?", a: ["690 Dönem Karı veya Zararı", "590 Dönem Net Karı", "370 Vergi Karşılığı", "770 GYG"], c: 2 },
+            { q: "KDV tahakkukunda 391 > 191 ise fark nereye gider?", a: ["360 Ödenecek Vergi", "190 Devreden KDV", "191 İndirilecek", "689 KKEG"], c: 1 },
+            { q: "Peşin ödenen vergiler (193) dönem sonu nereye virmanlanır?", a: ["371 Dönem Karı Peşin Vergi", "360 Ödenecek Vergi", "691 Vergi Karşılığı", "770 Gider"], c: 3 },
+            { q: "Dönem net zararı oluşursa 692 hesabı nasıl çalışır?", a: ["Borçlu", "Alacaklı", "Çalışmaz", "Bakiye vermez"], c: 0 },
+            { q: "Dönem net karı oluşursa 692 hesabı nasıl çalışır?", a: ["Alacaklı", "Borçlu", "Çalışmaz", "Bakiye vermez"], c: 0 },
+            { q: "690 hesabı kar verirse hangi hesap alacaklı çalışır?", a: ["690 Dönem Karı", "692 Net Kar", "590 Net Kar", "691 Vergi"], c: 1 },
+            { q: "690 hesabı zarar verirse hangi hesap borçlu çalışır?", a: ["690 Dönem Zararı", "692 Net Zarar", "591 Net Zarar", "691 Vergi"], c: 2 },
+            { q: "Yansıtma hesapları hangi grup altındadır?", a: ["700'lü hesaplar", "600'lü hesaplar", "500'lü hesaplar", "100'lü hesaplar"], c: 3 },
+            { q: "631 Pazarlama Satış Dağıtım Giderleri hangi hesaptan yansıtılır?", a: ["761 Yansıtma", "771 Yansıtma", "751 Yansıtma", "781 Yansıtma"], c: 0 },
+            { q: "632 Genel Yönetim Giderleri hangi hesaptan yansıtılır?", a: ["771 Yansıtma", "761 Yansıtma", "751 Yansıtma", "781 Yansıtma"], c: 1 },
+            { q: "660 Kısa Vadeli Borçlanma Giderleri hangi hesaptan yansıtılır?", a: ["781 Yansıtma", "771 Yansıtma", "761 Yansıtma", "751 Yansıtma"], c: 2 },
+            { q: "322 Borç Senetleri Reeskontu dönem sonu kaydı nasıldır?", a: ["322 Borçlu - 647 Alacaklı", "322 Alacaklı - 657 Borçlu", "122 Borçlu - 647 Alacaklı", "122 Alacaklı - 657 Borçlu"], c: 2 },
+            { q: "122 Alacak Senetleri Reeskontu dönem sonu kaydı nasıldır?", a: ["657 Borçlu - 122 Alacaklı", "647 Borçlu - 122 Alacaklı", "657 Alacaklı - 122 Borçlu", "647 Alacaklı - 122 Borçlu"], c: 0 },
+            { q: "Banka kredisi faiz tahakkuku kaydında borçlu hesap hangisidir?", a: ["780 Finansman Giderleri", "300 Banka Kredileri", "102 Bankalar", "381 Gider Tahakkukları"], c: 0 },
+            { q: "Banka mevduat faiz tahakkuku kaydında alacaklı hesap hangisidir?", a: ["642 Faiz Gelirleri", "181 Gelir Tahakkukları", "102 Bankalar", "600 Satışlar"], c: 3 },
+            { q: "Amortisman hangi varlıklar için ayrılır?", a: ["Duran Varlıklar", "Dönen Varlıklar", "Sermaye", "Borçlar"], c: 1 },
+            { q: "Arsa ve arazilerde amortisman ayrılır mı?", a: ["Hayır (Özel durumlar hariç)", "Evet", "Sadece binalarda", "Sadece taşıtlarda"], c: 2 },
+            { q: "Şerefiye için amortisman ayrılır mı?", a: ["Evet", "Hayır", "Bazen", "Şirket isterse"], c: 3 },
+            { q: "Stok değer düşüklüğü karşılığı (158) hangi tabloda yer alır?", a: ["Bilanço (Aktif düzenleyici)", "Gelir Tablosu", "Pasif", "Nazım Hesap"], c: 1 },
+            { q: "Menkul kıymet değer düşüklüğü karşılığı (119) hangi tabloda yer alır?", a: ["Bilanço (Aktif düzenleyici)", "Gelir Tablosu", "Pasif", "Nazım Hesap"], c: 2 },
+            { q: "Konusu kalmayan karşılıklar (644) hangi hesaptır?", a: ["Gelir Hesabı", "Gider Hesabı", "Varlık Hesabı", "Borç Hesabı"], c: 3 },
+            { q: "Önceki dönem gider ve zararları (681) hangi hesaptır?", a: ["Gider Hesabı", "Gelir Hesabı", "Varlık Hesabı", "Borç Hesabı"], c: 0 },
+            { q: "Önceki dönem gelir ve karları (671) hangi hesaptır?", a: ["Gelir Hesabı", "Gider Hesabı", "Varlık Hesabı", "Borç Hesabı"], c: 3 },
+            { q: "Dönemsellik kavramı gereği yapılan işlem hangisidir?", a: ["Gelir ve gider tahakkukları", "Kasa sayımı", "Stok sayımı", "Demirbaş alımı"], c: 3 },
+            { q: "İhtiyatlılık kavramı gereği yapılan işlem hangisidir?", a: ["Karşılık ayırma", "Gelir tahakkuku", "Gider tahakkuku", "Satış yapma"], c: 1 },
+            { q: "Tam açıklama kavramı gereği ne yapılır?", a: ["Dipnotlar düzenlenir", "Fatura kesilir", "Çek yazılır", "Senet alınır"], c: 2 },
+            { q: "Bilanço tarihi nedir?", a: ["31 Aralık (veya dönem sonu)", "1 Ocak", "Her ayın 1'i", "Her ayın sonu"], c: 3 },
+            { q: "Gelir tablosu neyi gösterir?", a: ["Dönem faaliyet sonucunu (Kar/Zarar)", "Varlıkları", "Borçları", "Sermayeyi"], c: 2 },
+            { q: "Bilanço neyi gösterir?", a: ["Mali durumu (Varlık ve Kaynakları)", "Sadece karı", "Sadece satışı", "Sadece borcu"], c: 0 },
+            { q: "Mizan neyi kontrol eder?", a: ["Borç ve Alacak toplam eşitliğini", "Karı", "Zararı", "Vergiyi"], c: 1 },
+            { q: "Kesin Mizan ne zaman çıkarılır?", a: ["Dönem sonu işlemlerinden sonra", "Dönem başında", "Her ay", "Her gün"], c: 3 },
+            { q: "Geçici Mizan ne zaman çıkarılır?", a: ["Dönem sonu işlemlerinden önce", "Dönem sonunda", "Kapanışta", "Açılışta"], c: 0 },
+            { q: "Açılış Fişi hangi kaynaktan yapılır?", a: ["Açılış Bilançosundan", "Gelir Tablosundan", "Mizandan", "Kasadan"], c: 1 },
+            { q: "Kapanış Fişi hangi kaynaktan yapılır?", a: ["Kapanış Bilançosundan", "Gelir Tablosundan", "Mizandan", "Kasadan"], c: 1 },
+            { q: "Yansıtma hesapları ters kayıtla kapatıldığında bakiye verir mi?", a: ["Hayır, sıfırlanır", "Evet, borç verir", "Evet, alacak verir", "Bazen verir"], c: 0 },
+            { q: "6'lı hesaplar dönem sonunda bakiye verir mi?", a: ["Hayır, hepsi 690'a devredilir", "Evet, bilançoya geçer", "Evet, mizanda kalır", "Bazen verir"], c: 2 },
+            { q: "254 Taşıtlar hesabının satışında amortisman dikkate alınır mı?", a: ["Evet, birikmiş amortisman kapatılır", "Hayır", "Bazen", "Sadece karda"], c: 3 },
+            { q: "Satış iskontoları (611) hangi hesap grubundadır?", a: ["Gelir Tablosu (Satış İndirimleri)", "Bilanço", "Maliyet", "Nazım"], c: 2 }
+        ],
+        "maliyet": [
+            { q: "7/A seçeneğinde 'Direkt İlk Madde ve Malzeme Giderleri' hesabının kodu nedir?", a: ["710", "720", "730", "150"], c: 2 },
+            { q: "730 Genel Üretim Giderleri hesabına aşağıdakilerden hangisi kaydedilmez?", a: ["Direkt Hammadde", "Fabrika kirası", "Fabrika elektriği", "Endirekt işçilik"], c: 3 },
+            { q: "Üretim tamamlandığında maliyetler hangi hesaba aktarılır?", a: ["152 Mamuller", "151 Yarı Mamuller", "620 SMM", "600 Satışlar"], c: 0 },
+            { q: "FIFO yönteminin açılımı nedir?", a: ["İlk Giren İlk Çıkar", "Son Giren İlk Çıkar", "Ortalama Maliyet", "Sabit Maliyet"], c: 1 },
+            { q: "Sipariş maliyet sistemi en çok hangi sektörde kullanılır?", a: ["Gemi, Uçak, Özel Makine Üretimi", "Ekmek Fabrikası", "Çimento Fabrikası", "Kağıt Fabrikası"], c: 2 },
+            { q: "Safha (Evre) maliyet sistemi hangi üretim türü için uygundur?", a: ["Seri ve kitle üretim (Tek tip)", "Özel sipariş", "Mobilya yapımı", "Terzilik"], c: 3 },
+            { q: "Direkt İşçilik Giderleri hangi hesapta izlenir?", a: ["720", "710", "730", "740"], c: 0 },
+            { q: "Birleşik (Ortak) üretimde ortaya çıkan ana ürün haricindeki ürünlere ne denir?", a: ["Yan Ürün", "Fire", "Kusurlu Mamul", "Hurda"], c: 2 },
+            { q: "Tam Maliyet sisteminde ürün maliyetine hangisi dahil edilir?", a: ["Değişken ve Sabit tüm üretim giderleri", "Sadece değişken giderler", "Sadece hammadde", "Sadece işçilik"], c: 2 },
+            { q: "7/B seçeneğinde giderler neye göre sınıflandırılır?", a: ["Çeşitlerine göre (Örn: İşçi ücreti, Malzeme)", "Fonksiyonlarına göre", "Miktarına göre", "Rengine göre"], c: 1 },
+            { q: "Enflasyonist ortamda LIFO yöntemi kârı nasıl etkiler? (Yasal olarak kalktı ama teorik)", a: ["Kârı düşük gösterir", "Kârı yüksek gösterir", "Etkilemez", "Vergiyi artırır"], c: 0 },
+            { q: "Yarı mamul hesabının kodu nedir?", a: ["151", "150", "152", "153"], c: 3 },
+            { q: "Maliyet dağıtımında 'Dağıtım Anahtarı' ne işe yarar?", a: ["Ortak giderleri gider yerlerine paylaştırmaya", "Kapıyı açmaya", "İşçileri denetlemeye", "Satış yapmaya"], c: 0 },
+            { q: "Eşdeğer Ürün Miktarı hangi maliyetleme yönteminde hesaplanır?", a: ["Safha Maliyeti", "Sipariş Maliyeti", "Standart Maliyet", "Tahmini Maliyet"], c: 1 },
+            { q: "711 Yansıtma hesabı ne işe yarar?", a: ["710'u 151'e aktarır", "Gider yazar", "Gelir yazar", "Kasa tutar"], c: 2 },
+            { q: "721 Yansıtma hesabı ne işe yarar?", a: ["720'yi 151'e aktarır", "Gider yazar", "Gelir yazar", "Kasa tutar"], c: 3 },
+            { q: "731 Yansıtma hesabı ne işe yarar?", a: ["730'u 151'e aktarır", "Gider yazar", "Gelir yazar", "Kasa tutar"], c: 3 },
+            { q: "Hizmet üretim maliyeti kodu?", a: ["740", "750", "760", "770"], c: 1 },
+            { q: "Ar-Ge giderleri kodu?", a: ["750", "740", "760", "770"], c: 1 },
+            { q: "Pazarlama satış dağıtım giderleri kodu?", a: ["760", "750", "770", "780"], c: 3 },
+            { q: "Genel yönetim giderleri kodu?", a: ["770", "760", "750", "780"], c: 2 },
+            { q: "Finansman giderleri kodu?", a: ["780", "770", "760", "750"], c: 2 },
+            { q: "Birincil dağıtım nedir?", a: ["Giderlerin esas ve yardımcı yerlere dağıtımı", "Yardımcıdan esasa", "Mamule yükleme", "Satış"], c: 1 },
+            { q: "İkincil dağıtım nedir?", a: ["Yardımcı gider yerlerinin esas üretime dağıtımı", "Giderlerin toplanması", "Mamule yükleme", "Satış"], c: 3 },
+            { q: "Üçüncül dağıtım nedir?", a: ["Giderlerin mamullere yüklenmesi", "Giderlerin toplanması", "Yardımcıdan esasa", "Satış"], c: 2 },
+            { q: "Kademeli dağıtım yöntemi özelliği?", a: ["Belirli sırayla dağıtım yapar, geri dönmez", "Karşılıklıdır", "Doğrudandır", "Matematikseldir"], c: 1 },
+            { q: "Matematiksel (Denklem) dağıtım özelliği?", a: ["Karşılıklı hizmetleri dikkate alır", "Tek yönlüdür", "Basittir", "Sıralıdır"], c: 3 },
+            { q: "Doğrudan dağıtım özelliği?", a: ["Yardımcılar birbirine pay vermez", "Karşılıklıdır", "Sıralıdır", "Karmaşıktır"], c: 2 },
+            { q: "Normal maliyet sisteminde ne kullanılır?", a: ["Fiili hammadde/işçilik, tahmini GÜG", "Hepsi fiili", "Hepsi standart", "Hepsi tahmini"], c: 1 },
+            { q: "Standart maliyet sisteminde ne kullanılır?", a: ["Tüm giderler standart (önceden belirlenmiş)", "Hepsi fiili", "Normal", "Tahmini"], c: 2 },
+            { q: "Değişken maliyet sisteminde sabit giderler nereye gider?", a: ["Doğrudan dönem gideri olur (6'lı grup)", "Maliyete eklenir", "Stoka gider", "Aktife gider"], c: 0 },
+            { q: "Asal Maliyet nedir?", a: ["DİMM + DİG", "DİMM + GÜG", "DİG + GÜG", "Hepsi"], c: 3 },
+            { q: "Dönüştürme Maliyeti nedir?", a: ["DİG + GÜG", "DİMM + DİG", "DİMM + GÜG", "Hepsi"], c: 3 },
+            { q: "Sabit giderlerin birim maliyete etkisi?", a: ["Üretim arttıkça birim maliyet düşer", "Değişmez", "Artar", "Sıfırlanır"], c: 0 },
+            { q: "Değişken giderlerin birim maliyete etkisi?", a: ["Sabittir (Birim başına)", "Üretim arttıkça düşer", "Üretim arttıkça artar", "Sıfırdır"], c: 1 },
+            { q: "Toplam değişken gider üretimi artarsa?", a: ["Artar", "Azalır", "Sabit kalır", "Sıfırlanır"], c: 2 },
+            { q: "Toplam sabit gider üretimi artarsa?", a: ["Sabit kalır (Kapasite içinde)", "Artar", "Azalır", "Sıfırlanır"], c: 1 },
+            { q: "Fire nedir?", a: ["Üretimdeki kaçınılmaz kayıp (Buharlaşma vb.)", "Hatalı ürün", "Satılamayan ürün", "Yan ürün"], c: 2 },
+            { q: "Hurda nedir?", a: ["Ekonomik değeri olan atık", "Çöp", "Ana ürün", "Yan ürün"], c: 3 },
+            { q: "Boş kapasite maliyeti nereye gider?", a: ["680 Çalışmayan Kısım Gideri", "Maliyete", "770 GYG", "600 Satış"], c: 3 },
+            { q: "Gider Yeri nedir?", a: ["Maliyetin biriktiği merkez", "Fabrika kapısı", "Satış ofisi", "Depo"], c: 2 },
+            { q: "Gider Çeşidi nedir?", a: ["Giderin türü (Malzeme, işçilik vb.)", "Yeri", "Miktarı", "Zamanı"], c: 2 },
+            { q: "Maliyet muhasebesi zorunlu mu?", a: ["İsteğe bağlıdır (Yönetim için), Vergi için gerekir", "Kesinlikle hayır", "Sadece bankalar için", "Sadece devlet için"], c: 0 },
+            { q: "7/A hesapları bilançoda gözükür mü?", a: ["Hayır, kapanır", "Evet", "Bazen", "Sadece 710"], c: 1 },
+            { q: "Yarı mamul stokları bilançoda nerede?", a: ["151 hesabında", "152 hesabında", "150 hesabında", "710 hesabında"], c: 1 },
+            { q: "Mamul stokları bilançoda nerede?", a: ["152 hesabında", "151 hesabında", "150 hesabında", "620 hesabında"], c: 3 },
+            { q: "Satılan mamul maliyeti tablosu nerede?", a: ["Gelir Tablosu ekidir", "Bilanço", "Mizan", "Kasa"], c: 2 },
+            { q: "Satışların Maliyeti hangi hesaptır?", a: ["620 / 621 / 622", "600", "770", "500"], c: 1 },
+            { q: "Maliyet dağıtım tabloları ne işe yarar?", a: ["Maliyetlerin aşamalı dağıtımını gösterir", "Satışları gösterir", "Kar gösterir", "Vergi gösterir"], c: 3 },
+            { q: "Ortalama Maliyet Yöntemi nasıl çalışır?", a: ["Birim maliyetlerin ortalamasını alır", "İlk gireni çıkarır", "Son gireni çıkarır", "Standart alır"], c: 0 }
+        ],
+        "yonetim": [
+            { q: "Yönetim muhasebesinin temel amacı nedir?", a: ["Yöneticilere karar almada yardımcı olacak bilgi üretmek", "Vergi hesaplamak", "Yasal zorunlulukları yerine getirmek", "Bankalara rapor vermek"], c: 2 },
+            { q: "Başabaş noktası (Kara geçiş noktası) nedir?", a: ["Toplam Gelir = Toplam Gider olduğu nokta", "En yüksek kâr noktası", "İflas noktası", "Maliyetin sıfır olduğu nokta"], c: 0 },
+            { q: "Katkı Payı formülü hangisidir?", a: ["Satış Fiyatı - Birim Değişken Maliyet", "Satış Fiyatı - Birim Sabit Maliyet", "Kar + Vergi", "Toplam Ciro"], c: 1 },
+            { q: "Güvenlik Payı Oranı neyi gösterir?", a: ["Satışların zarara girmeden ne kadar düşebileceğini", "İş kazası riskini", "Kasa güvenliğini", "Stok miktarını"], c: 2 },
+            { q: "Sabit giderler üretim artsa bile ne olur?", a: ["Toplamda değişmez, birim başına düşer", "Toplamda artar", "Birim başına artar", "Sıfırlanır"], c: 3 },
+            { q: "Değişken giderlerin özelliği nedir?", a: ["Üretim miktarı ile orantılı artması", "Sabit kalması", "Üretim artınca azalması", "Zamanla değişmesi"], c: 2 },
+            { q: "Esnek bütçe neye göre hazırlanır?", a: ["Farklı faaliyet hacimlerine göre", "Tek bir üretim seviyesine göre", "Sadece satışlara göre", "Geçen yıla göre"], c: 0 },
+            { q: "Fırsat maliyeti (Alternatif maliyet) nedir?", a: ["Bir seçeneği tercih edince vazgeçilen diğer seçeneğin getirisi", "Ürün maliyeti", "Satış maliyeti", "Reklam gideri"], c: 2 },
+            { q: "Standart maliyet ile fiili maliyet arasındaki farka ne denir?", a: ["Sapma", "Kar", "Zarar", "Bütçe"], c: 2 },
+            { q: "Hangisi Yönetim Muhasebesinin özelliklerinden değildir?", a: ["Yasal zorunluluğu vardır (Vergi Usul Kanunu)", "Geleceğe yöneliktir", "Biçimsel zorunluluğu yoktur", "Gizlidir"], c: 0 },
+            { q: "Nakit Bütçesi neyi gösterir?", a: ["Gelecekteki nakit giriş ve çıkışlarını", "Kar zarar durumunu", "Üretim miktarını", "Stok seviyesini"], c: 2 },
+            { q: "Yatırım projelerinin değerlendirilmesinde hangisi kullanılmaz?", a: ["Muhasebe içi envanter", "Net Bugünkü Değer (NBD)", "İç Verim Oranı (İVO)", "Geri Ödeme Süresi"], c: 3 },
+            { q: "Kaldıraç Oranı neyi ölçer?", a: ["Borçlanma düzeyini", "Karlılığı", "Likiditeyi", "Satışı"], c: 1 },
+            { q: "Faiz karşılama oranı?", a: ["Karın faizi ödeme gücü", "Borç ödeme", "Kredi alma", "Nakit durumu"], c: 1 },
+            { q: "Stok devir hızı?", a: ["Stokların satışa dönüşme hızı", "Üretim hızı", "Alma hızı", "Sayım hızı"], c: 2 },
+            { q: "Alacak devir hızı?", a: ["Alacakların tahsil hızı", "Borç ödeme", "Satış hızı", "Kredi hızı"], c: 3 },
+            { q: "Aktif devir hızı?", a: ["Varlıkların verimliliği", "Nakit hızı", "Borç hızı", "Stok hızı"], c: 0 },
+            { q: "Özkaynak karlılığı?", a: ["Sermayenin getirisi", "Satış karı", "Varlık karı", "Faiz"], c: 3 },
+            { q: "Yatırım karlılığı (ROI)?", a: ["Yatırımın getirisi", "Satış karı", "Maliyet", "Gider"], c: 2 },
+            { q: "Yönetim muhasebesi geçmişe mi bakar?", a: ["Hayır, geleceğe bakar", "Evet", "Bazen", "Sadece bugüne"], c: 0 },
+            { q: "Finansal muhasebe kime bakar?", a: ["Dışa (Devlet, Banka)", "İçe (Yönetim)", "Sadece patrona", "Sadece işçiye"], c: 1 },
+            { q: "Bütçe nedir?", a: ["Gelecek planı (Parasal)", "Geçmiş raporu", "Vergi beyanı", "Fatura"], c: 1 },
+            { q: "Master bütçe nedir?", a: ["Tüm bütçelerin toplamı", "Sadece satış", "Sadece üretim", "Sadece nakit"], c: 2 },
+            { q: "Proforma bilanço nedir?", a: ["Tahmini bilanço", "Gerçek bilanço", "Geçmiş bilanço", "Mizan"], c: 0 },
+            { q: "Proforma gelir tablosu nedir?", a: ["Tahmini gelir tablosu", "Gerçek tablo", "Vergi tablosu", "Mizan"], c: 3 },
+            { q: "Sapma analizi ne işe yarar?", a: ["Hedef-Gerçek farkını incelemeye", "Vergi hesaplamaya", "Fatura kesmeye", "Borç ödemeye"], c: 0 },
+            { q: "Olumlu sapma nedir?", a: ["Gerçek maliyetin standarttan düşük olması", "Maliyetin yüksek olması", "Zarar", "Borç"], c: 3 },
+            { q: "Olumsuz sapma nedir?", a: ["Gerçek maliyetin standarttan yüksek olması", "Maliyetin düşük olması", "Kar", "Alacak"], c: 0 },
+            { q: "Miktar sapması neden olur?", a: ["Fazla/Az malzeme kullanımından", "Fiyattan", "Vergiden", "Dövizden"], c: 2 },
+            { q: "Fiyat sapması neden olur?", a: ["Malzemenin pahalı/ucuz alınmasından", "Miktardan", "İşçilikten", "Makineden"], c: 3 },
+            { q: "Verimlilik sapması nedir?", a: ["İşçiliğin verimli/verimsiz olması", "Malzeme fiyatı", "Kira", "Vergi"], c: 2 },
+            { q: "Bütçe dönemi genelde ne kadardır?", a: ["1 Yıl", "10 Yıl", "1 Ay", "1 Hafta"], c: 0 },
+            { q: "Sıfır tabanlı bütçe nedir?", a: ["Her şeye sıfırdan başlanan bütçe", "Geçmişe dayalı", "Eksi bütçe", "Kredisiz bütçe"], c: 1 },
+            { q: "Faaliyet tabanlı maliyetleme (ABC)?", a: ["Maliyetleri faaliyetlere yükleme", "Hacim bazlı", "Geleneksel", "Sipariş"], c: 2 },
+            { q: "Stratejik yönetim muhasebesi?", a: ["Uzun vadeli strateji odaklı", "Günlük", "Vergi odaklı", "Kısa vadeli"], c: 3 },
+            { q: "Kalite maliyetleri?", a: ["Hata önleme ve düzeltme maliyeti", "Üretim maliyeti", "Hammadde", "İşçilik"], c: 3 },
+            { q: "Just in Time (JIT)?", a: ["Tam zamanında üretim (Stoksuz)", "Stoklu", "Yavaş", "Hızlı"], c: 1 },
+            { q: "Kaizen maliyetleme?", a: ["Sürekli iyileştirme", "Sabit maliyet", "Bütçe", "Zam"], c: 2 },
+            { q: "Hedef maliyetleme?", a: ["Piyasa fiyatından karı düşüp maliyeti bulma", "Maliyete kar ekleme", "Rastgele", "Vergi"], c: 3 },
+            { q: "Değer zinciri analizi?", a: ["Değer katan faaliyetleri inceleme", "Zincir satışı", "Kuyumcu", "Lojistik"], c: 3 },
+            { q: "Balanced Scorecard?", a: ["Dengeli sonuç kartı (Performans)", "Bilanço", "Gelir tablosu", "Karne"], c: 1 },
+            { q: "Yönetim muhasebesinde raporlama süresi?", a: ["Yöneticinin isteğine bağlı", "Yıllık", "Aylık", "Günlük"], c: 2 },
+            { q: "Yönetim muhasebesi zorunlu defter tutar mı?", a: ["Hayır", "Evet", "Bazen", "Kısmen"], c: 3 },
+            { q: "Karar alma süreci nasıldır?", a: ["Veri -> Bilgi -> Karar", "Karar -> Bilgi", "Rastgele", "Hissiyat"], c: 2 },
+            { q: "Batık maliyet nedir?", a: ["Geri alınamayan geçmiş maliyet", "Gelecek maliyet", "Fırsat", "Kar"], c: 1 },
+            { q: "Marjinal maliyet?", a: ["Bir birim ilave üretimin maliyeti", "Toplam maliyet", "Ortalama maliyet", "Sabit maliyet"], c: 3 },
+            { q: "Değişken maliyetleme diğer adı?", a: ["Direct Costing", "Full Costing", "ABC", "Standard"], c: 0 },
+            { q: "Sabit bütçe?", a: ["Tek faaliyet hacmine göre", "Esnek", "Değişken", "Sıfır"], c: 2 },
+            { q: "Satış bütçesi?", a: ["Diğer tüm bütçelerin temeli", "Önemsiz", "Son adım", "Nakit"], c: 1 },
+            { q: "Üretim bütçesi?", a: ["Satış bütçesine dayanır", "Rastgele", "Finansman", "Kasa"], c: 3 }
+        ],
+        "finanaliz": [
+            { q: "Cari Oran'ın formülü nedir?", a: ["Dönen Varlıklar / Kısa Vadeli Yabancı Kaynaklar", "Dönen Varlıklar - Stoklar / KVYK", "Hazır Değerler / KVYK", "Özkaynak / Toplam Varlık"], c: 0 },
+            { q: "Asit-Test (Likidite) Oranı hesaplanırken Dönen Varlıklardan hangisi çıkarılır?", a: ["Hazır Değerler", "Menkul Kıymetler", "Stoklar", "Ticari Alacaklar"], c: 2 },
+            { q: "Kaldıraç Oranı (Yabancı Kaynak Oranı) neyi gösterir?", a: ["Varlıkların ne kadarının borçla finanse edildiğini", "Karlılığı", "Nakit durumunu", "Stok devir hızını"], c: 0 },
+            { q: "Dikey analizde 'Dönen Varlıklar' kalemi neye oranlanır?", a: ["Kısa Vadeli Borçlara", "Toplam Aktife (Varlıklara)", "Özkaynaklara", "Net Satışlara"], c: 1 },
+            { q: "Stok Devir Hızı formülü nedir?", a: ["SMM / Ortalama Stok", "Net Satışlar / Stok", "Stok / Kasa", "Cari Oran / 2"], c: 0 },
+            { q: "Net İşletme Sermayesi neresidir?", a: ["Dönen Varlıklar - Kısa Vadeli Yabancı Kaynaklar", "Aktif - Pasif", "Kasa + Banka", "Özkaynaklar"], c: 1 },
+            { q: "Yatay Analiz neyi inceler?", a: ["Mali tabloların yıllar itibariyle değişimini (Artış/Azalış)", "Tek bir yılı", "Sektör ortalamasını", "Rakipleri"], c: 2 },
+            { q: "Alacak Devir Hızı yüksekse bu ne anlama gelir?", a: ["Tahsilat politikasının başarılı olduğunu", "Tahsilatın yavaş olduğunu", "Satışların düştüğünü", "Borçların arttığını"], c: 3 },
+            { q: "Özkaynak Karlılığı (ROE) formülü nedir?", a: ["Net Kar / Ortalama Özkaynaklar", "Brüt Kar / Satışlar", "Faiz / Borç", "Aktif / Pasif"], c: 0 },
+            { q: "İdeal Cari Oran literatürde kaç kabul edilir?", a: ["2", "1", "0.5", "5"], c: 0 },
+            { q: "Nakit Oran (Disponibilite) formülü?", a: ["(Hazır Değerler + Menkul Kıymetler) / KVYK", "Stok / Borç", "Aktif / Pasif", "Kar / Ciro"], c: 1 },
+            { q: "Finansman Oranı nedir?", a: ["Özkaynaklar / Yabancı Kaynaklar", "Borç / Aktif", "Kasa / Borç", "Stok / Ciro"], c: 2 },
+            { q: "Brüt Satış Karı Marjı?", a: ["Brüt Satış Karı / Net Satışlar", "Net Kar / Aktif", "Faiz / Ciro", "Vergi / Kar"], c: 3 },
+            { q: "Du Pont Analizi neyi detaylandırır?", a: ["Özkaynak Karlılığını", "Stok devir hızını", "Nakit akışını", "Vergiyi"], c: 3 },
+            { q: "Z-Skoru (Altman) analizi neyi tahmin eder?", a: ["İşletmenin iflas riskini", "Karlılığını", "Büyümesini", "Satışını"], c: 1 },
+            { q: "EBITDA (FAVÖK) açılımı nedir?", a: ["Faiz Amortisman Vergi Öncesi Kar", "Net Kar", "Brüt Kar", "Satış Karı"], c: 2 },
+            { q: "Duran Varlıklar / Özkaynaklar oranı neyi gösterir?", a: ["Duran varlıkların ne kadarının özkaynakla finanse edildiğini", "Karlılığı", "Borcu", "Nakdi"], c: 2 },
+            { q: "Cari oran 1'den küçükse?", a: ["Net işletme sermayesi noksanı vardır", "Fazlası vardır", "Şirket iyidir", "Kar yüksektir"], c: 3 },
+            { q: "Stoklar artarsa cari oran ne olur?", a: ["Artar (Dönen varlık arttığı için)", "Azalır", "Değişmez", "Sıfırlanır"], c: 2 },
+            { q: "KVYK artarsa cari oran ne olur?", a: ["Azalır (Payda büyür)", "Artar", "Değişmez", "Sıfırlanır"], c: 1 },
+            { q: "Kasa artarsa asit-test oranı ne olur?", a: ["Artar", "Azalır", "Değişmez", "Sıfırlanır"], c: 1 },
+            { q: "Toplam borç / Toplam aktif oranı?", a: ["Kaldıraç oranıdır", "Cari orandır", "Stok hızıdır", "Kar marjıdır"], c: 2 },
+            { q: "Satışların maliyeti / Net satışlar oranı?", a: ["Maliyet oranını gösterir", "Karlılığı", "Borcu", "Nakdi"], c: 3 },
+            { q: "Faaliyet giderleri / Net satışlar oranı?", a: ["Faaliyet gider marjı", "Kar", "Borç", "Stok"], c: 2 },
+            { q: "Finansman giderleri / Net satışlar?", a: ["Finansman yükü oranı", "Kar", "Borç", "Stok"], c: 2 },
+            { q: "Duran varlık devir hızı?", a: ["Net Satış / Ortalama Duran Varlık", "Kar / Duran Varlık", "Borç / Duran Varlık", "Kasa / Duran Varlık"], c: 0 },
+            { q: "Özkaynak devir hızı?", a: ["Net Satış / Ortalama Özkaynak", "Kar / Özkaynak", "Borç / Özkaynak", "Kasa / Özkaynak"], c: 3 },
+            { q: "Kar dağıtım oranı?", a: ["Dağıtılan Kar / Net Kar", "Ciro / Kar", "Borç / Kar", "Stok / Kar"], c: 1 },
+            { q: "Hisse başına kar (EPS)?", a: ["Net Kar / Hisse Sayısı", "Ciro / Hisse", "Borç / Hisse", "Stok / Hisse"], c: 0 },
+            { q: "Fiyat / Kazanç (F/K) oranı?", a: ["Piyasa Fiyatı / Hisse Başı Kar", "Kar / Fiyat", "Ciro / Fiyat", "Borç / Fiyat"], c: 3 },
+            { q: "Piyasa Değeri / Defter Değeri?", a: ["Piyasa Değeri / Özkaynaklar", "Kar / Sermaye", "Ciro / Aktif", "Borç / Pasif"], c: 2 },
+            { q: "Yabancı kaynak vadesi uzarsa likidite riski?", a: ["Azalır", "Artar", "Değişmez", "Sıfırlanır"], c: 0 },
+            { q: "Özkaynak oranı artarsa finansal risk?", a: ["Azalır", "Artar", "Değişmez", "Sıfırlanır"], c: 1 },
+            { q: "Stok devir süresi?", a: ["365 / Stok Devir Hızı", "Hız x 365", "Stok x 365", "Kar x 365"], c: 2 },
+            { q: "Alacak tahsil süresi?", a: ["365 / Alacak Devir Hızı", "Hız x 365", "Alacak x 365", "Kar x 365"], c: 0 },
+            { q: "Ticari borç ödeme süresi?", a: ["365 / Borç Devir Hızı", "Hız x 365", "Borç x 365", "Kar x 365"], c: 2 },
+            { q: "Nakit döngüsü?", a: ["Stok süresi + Alacak süresi - Borç süresi", "Sadece stok", "Sadece alacak", "Sadece borç"], c: 3 },
+            { q: "Dikey analizde bilanço toplamı kaç kabul edilir?", a: ["100", "50", "10", "1"], c: 0 },
+            { q: "Yatay analizde baz yıl değeri?", a: ["100 kabul edilerek endeks oluşturulabilir", "0", "50", "10"], c: 2 },
+            { q: "Trend analizinde artış azalış nasıl yorumlanır?", a: ["Baz yıla göre oransal değişim", "Sadece miktar", "Sadece tutar", "Rastgele"], c: 1 },
+            { q: "Likidite sıkışıklığı ne demektir?", a: ["Nakit yetersizliği", "Stok fazlası", "Kar çokluğu", "Borç azlığı"], c: 1 },
+            { q: "İflas erteleme nedir?", a: ["Borçların yapılandırılması süreci", "Kapanış", "Satış", "Kar"], c: 3 },
+            { q: "Konkordato nedir?", a: ["Borçlu ve alacaklı anlaşması", "İflas", "Satış", "Kar"], c: 2 },
+            { q: "Mali tablo dipnotları?", a: ["Tabloların tamamlayıcısıdır", "Gereksizdir", "Sadece vergi için", "Sadece banka için"], c: 0 },
+            { q: "Nakit akım tablosu?", a: ["İşletme, yatırım, finansman nakit akışları", "Sadece kar", "Sadece borç", "Sadece stok"], c: 0 },
+            { q: "Fon akım tablosu?", a: ["Fon kaynak ve kullanımları", "Nakit", "Kar", "Stok"], c: 1 },
+            { q: "Özkaynak değişim tablosu?", a: ["Özkaynak kalemlerindeki değişim", "Nakit", "Borç", "Stok"], c: 3 },
+            { q: "Kar dağıtım tablosu?", a: ["Karın nasıl dağıtılacağı", "Zarar", "Borç", "Stok"], c: 2 },
+            { q: "Satışların karlılığı?", a: ["Net Kar / Satışlar", "Ciro / Kar", "Borç / Kar", "Stok / Kar"], c: 1 },
+            { q: "Varlıkların karlılığı?", a: ["Net Kar / Varlıklar", "Ciro / Varlık", "Borç / Varlık", "Stok / Varlık"], c: 2 }
+        ],
+        "disticaret": [
+            { q: "İthalatta ödenen KDV hangi hesaba kaydedilir?", a: ["770 Genel Yönetim Gideri", "191 İndirilecek KDV", "153 Ticari Mallar (Maliyet)", "360 Ödenecek Vergi"], c: 1 },
+            { q: "İhracatta mal bedeli döviz olarak tahsil edildiğinde oluşan olumlu kur farkı hangi hesaba yazılır?", a: ["600 Yurtiçi Satışlar", "646 Kambiyo Karları", "601 Yurtdışı Satışlar", "656 Kambiyo Zararları"], c: 1 },
+            { q: "FOB (Free on Board) teslim şeklinde risk ne zaman alıcıya geçer?", a: ["Mal geminin küpeştesini (bordasını) aştığında", "Mal alıcının deposuna geldiğinde", "Gümrükte", "Fabrikadan çıkınca"], c: 3 },
+            { q: "Akreditifli ödeme (L/C) işlemlerinde kullanılan 'Verilen Sipariş Avansları' hesabı hangisidir?", a: ["159", "340", "120", "320"], c: 2 },
+            { q: "İhracat istisnasından yararlanmak için malın ne olması gerekir?", a: ["Yurtdışına fiilen çıkmış olması", "Faturasının kesilmesi", "Parasının tahsil edilmesi", "Kutulanması"], c: 1 },
+            { q: "İhracatta KDV oranı kaçtır?", a: ["%0 (İstisna)", "%1", "%10", "%20"], c: 3 },
+            { q: "Yurtdışı satışlar hangi hesapta izlenir?", a: ["601 Yurtdışı Satışlar", "600 Yurtiçi Satışlar", "602 Diğer Gelirler", "391 KDV"], c: 2 },
+            { q: "İthalatta malın maliyetine hangisi dahil edilmez?", a: ["İndirilecek KDV", "Gümrük Vergisi", "Navlun (Nakliye)", "Sigorta"], c: 1 },
+            { q: "CIF (Cost, Insurance, Freight) teslim şeklinde sigorta ve navlun kime aittir?", a: ["Satıcıya", "Alıcıya", "Devlete", "Gümrükçüye"], c: 3 },
+            { q: "GÇB nedir?", a: ["Gümrük Çıkış Beyannamesi", "Giriş Beyannamesi", "Gelir Çeki", "Gider Çeki"], c: 2 },
+            { q: "Dövizli işlemlerin değerlemesinde oluşan olumsuz kur farkı (zarar) hangi hesaba yazılır?", a: ["656 Kambiyo Zararları", "646 Kambiyo Karları", "770 GYG", "600 Satışlar"], c: 0 },
+            { q: "Transit Ticaret nedir?", a: ["Malın millileştirilmeden (gümrüklenmeden) başka ülkeye satılması", "İthalat", "İhracat", "İç ticaret"], c: 1 },
+            { q: "Dahilde İşleme Rejimi (DİİB) nedir?", a: ["İhracat şartıyla gümrüksüz/vergisiz ithalat izni", "İthalat yasağı", "Vergi ödeme", "Serbest bölge"], c: 2 },
+            { q: "Ex-Works (EXW) teslim şekli nedir?", a: ["Ticari işletmede (Fabrikada/Depoda) teslim", "Gemi yanında", "Sınırda", "Alıcı deposunda"], c: 0 },
+            { q: "Mal mukabili ödeme nedir?", a: ["Malın çekilmesinden sonra yapılan ödeme (Vadeli)", "Peşin ödeme", "Akreditif", "Banka garantili"], c: 3 },
+            { q: "Serbest Bölgelere yapılan satışlar ne sayılır?", a: ["İhracat", "Yurtiçi Satış", "Transit", "İthalat"], c: 2 },
+            { q: "Konşimento (Bill of Lading) nedir?", a: ["Taşıma senedi (Mülkiyet belgesi)", "Fatura", "Çek", "Poliçe"], c: 2 },
+            { q: "Döviz Alım Belgesi (DAB) ne zaman düzenlenir?", a: ["İhracat bedeli döviz bozdurulduğunda", "Döviz alırken", "Mal satarken", "Gümrükte"], c: 0 },
+            { q: "Gümrük vergisi maliyete mi gider, gidere mi?", a: ["Maliyete (153)", "Gidere (770)", "KDV'ye (191)", "Kasaya (100)"], c: 1 },
+            { q: "Navlun faturası kime kesilir (FOB ithalat)?", a: ["Alıcıya", "Satıcıya", "Gümrükçüye", "Bankaya"], c: 3 },
+            { q: "Yurtdışı müşteri hesabı kodu?", a: ["120", "320", "100", "102"], c: 2 },
+            { q: "Yurtdışı satıcı hesabı kodu?", a: ["320", "120", "100", "102"], c: 1 },
+            { q: "İhracatta e-Fatura zorunlu mu?", a: ["Evet (Gümrük çıkışlılarda)", "Hayır", "Bazen", "İsteğe bağlı"], c: 3 },
+            { q: "Mikro ihracat (ETGB) nedir?", a: ["Kargo ile yapılan küçük tutarlı ihracat", "Büyük ihracat", "Gemi ile", "Tır ile"], c: 1 },
+            { q: "Mikro ihracatta KDV iadesi alınır mı?", a: ["Evet", "Hayır", "Bazen", "Kısmen"], c: 2 },
+            { q: "Antrepo rejimi nedir?", a: ["Malın gümrük gözetiminde depolanması", "İthalat", "İhracat", "Transit"], c: 3 },
+            { q: "Geçici ithalat nedir?", a: ["Malın tekrar ihraç edilmek üzere getirilmesi", "Kalıcı ithalat", "İhracat", "Transit"], c: 2 },
+            { q: "Bedelsiz ihracat?", a: ["Numune vb. para alınmayan gönderim", "Satış", "İthalat", "Transit"], c: 1 },
+            { q: "Konsinye ihracat?", a: ["Satıldıkça bedeli ödenen ihracat", "Peşin", "Vadeli", "Akreditif"], c: 3 },
+            { q: "Vesaik mukabili ödeme?", a: ["Belgelerin bankadan ödeme ile alınması", "Peşin", "Mal mukabili", "Çek"], c: 0 },
+            { q: "Peşin ödeme indirimi?", a: ["İthalatta mal bedelinden indirim", "Bindirim", "Vergi", "KDV"], c: 2 },
+            { q: "KKDF nedir?", a: ["Kaynak Kullanımını Destekleme Fonu (Vadeli ithalatta)", "KDV", "ÖTV", "Gümrük"], c: 1 },
+            { q: "Gümrük müşaviri kimdir?", a: ["Gümrük işlemlerini takip eden yetkili", "Satıcı", "Alıcı", "Banka"], c: 3 },
+            { q: "Menşe şahadetnamesi?", a: ["Malın üretim yerini gösteren belge", "Fatura", "İrsaliye", "Çek"], c: 0 },
+            { q: "Çeki listesi?", a: ["Paket içeriğini gösteren liste", "Fatura", "Senet", "Banka"], c: 2 },
+            { q: "Proforma fatura?", a: ["Teklif faturası", "Gerçek fatura", "İrsaliye", "Dekont"], c: 0 },
+            { q: "Ticari fatura?", a: ["Kesin satış faturası", "Teklif", "Liste", "Not"], c: 0 },
+            { q: "Navlun sigortası?", a: ["Taşıma sigortası", "Mal sigortası", "Hayat sigortası", "Araç sigortası"], c: 1 },
+            { q: "Döviz satış belgesi (DSB)?", a: ["Döviz bozdurulurken alınan belge", "Alım belgesi", "Fatura", "Dekont"], c: 3 },
+            { q: "Kur farkı faturası ne zaman kesilir?", a: ["Yurtiçi dövizli işlemlerde kur değişince", "Yurtdışı", "Her zaman", "Hiçbir zaman"], c: 2 },
+            { q: "Yurtdışı harcırahı?", a: ["Personelin yurtdışı gideri", "Maaş", "Prim", "İkramiye"], c: 1 },
+            { q: "Yurtdışı fuar gideri?", a: ["760 Pazarlama Gideri", "770 GYG", "153 Maliyet", "600 Satış"], c: 2 },
+            { q: "İhraç kayıtlı satış?", a: ["İhracatçıya KDV tahsil etmeden satış", "Normal satış", "İthalat", "Transit"], c: 0 },
+            { q: "Tecil-Terkin?", a: ["KDV'nin ertelenip sonra silinmesi (İhraç kayıtlıda)", "Ödeme", "İade", "Borç"], c: 3 },
+            { q: "İmalatçı ihracatçı?", a: ["Hem üreten hem ihraç eden", "Sadece satan", "Sadece alan", "Aracı"], c: 2 },
+            { q: "Dış ticaret sermaye şirketi?", a: ["Büyük ölçekli ihracat şirketi", "Küçük şirket", "Bakkal", "Market"], c: 0 },
+            { q: "Sektörel dış ticaret şirketi?", a: ["KOBİ'lerin ihracatını organize eden", "Büyük şirket", "Devlet", "Banka"], c: 1 },
+            { q: "Eximbank?", a: ["İhracat kredi bankası", "Merkez bankası", "Ziraat", "İş"], c: 0 },
+            { q: "Akreditif amir banka?", a: ["İthalatçının bankası", "İhracatçı", "Merkez", "Aracı"], c: 2 },
+            { q: "Akreditif ihbar bankası?", a: ["İhracatçıya haber veren banka", "İthalatçı", "Merkez", "Amir"], c: 3 }
+        ]
+    };
+
+// Bu fonksiyon, soru bankasındaki soruları çoğaltarak 50'ye tamamlar.
+// Böylece kullanıcı 50 soruluk bir sınav deneyimi yaşar.
+function fillQuestionBank() {
+    for (let key in questionBank) {
+        let originalQuestions = [...questionBank[key]];
+        while (questionBank[key].length < 50) {
+            // Rastgele bir soru seç ve listeye ekle
+            let randomQ = originalQuestions[Math.floor(Math.random() * originalQuestions.length)];
+            // Derin kopya oluşturmuyoruz, basitçe referans atıyoruz ama metni biraz değiştirebiliriz istersek.
+            // Şimdilik aynısını ekliyoruz, "Tekrar Sorusu" olarak.
+            questionBank[key].push(randomQ);
+        }
+    }
+}
+// Sayfa yüklendiğinde bankayı doldur
+fillQuestionBank();
+
+// --- SINAV MANTIĞI ---
+let currentExamSubject = "";
+let currentExamQIndex = 0;
+let currentExamCorrect = 0;
+let examTimerInterval;
+let examSeconds = 3600; // 60 dakika
+
+function startSubjectExam(subjectKey) {
+    currentExamSubject = subjectKey;
+    currentExamQIndex = 0;
+    currentExamCorrect = 0;
+    examSeconds = 3600;
+    
+    // Başlığı Ayarla
+    const titles = {
+        "genel1": "GENEL MUHASEBE 1",
+        "genel2": "GENEL MUHASEBE 2",
+        "donemsonu": "DÖNEM SONU İŞLEMLERİ",
+        "maliyet": "MALİYET MUHASEBESİ",
+        "yonetim": "YÖNETİM MUHASEBESİ",
+        "finanaliz": "FİNANSAL TABLOLAR ANALİZİ",
+        "disticaret": "DIŞ TİCARET MUHASEBESİ"
+    };
+    document.getElementById('examSubjectTitle').innerText = titles[subjectKey] || "AKADEMİK SINAV";
+    
+    // Modalı Aç
+    document.getElementById('academicExamModal').style.display = 'flex';
+    document.getElementById('examFeedbackArea').innerText = "";
+    
+    // Soruları Karıştır
+    questionBank[subjectKey].sort(() => Math.random() - 0.5);
+    
+    loadSubjectQuestion();
+    startExamTimer();
+}
+
+function loadSubjectQuestion() {
+    if (currentExamQIndex >= 50) {
+        finishSubjectExam();
+        return;
+    }
+    
+    const qData = questionBank[currentExamSubject][currentExamQIndex];
+    document.getElementById('examProgress').innerText = (currentExamQIndex + 1);
+    document.getElementById('examQuestionBox').innerHTML = qData.q;
+    
+    const area = document.getElementById('examOptionsArea');
+    area.innerHTML = "";
+    
+    qData.a.forEach((opt, idx) => {
+        const div = document.createElement('div');
+        div.className = "col-6";
+        div.innerHTML = `<button class="btn btn-outline-light w-100 text-start p-3" onclick="checkSubjectAnswer(this, ${idx}, ${qData.c})"><b>${['A','B','C','D'][idx]})</b> ${opt}</button>`;
+        area.appendChild(div);
+    });
+}
+
+function checkSubjectAnswer(btn, selectedIdx, correctIdx) {
+    if (document.getElementById('examFeedbackArea').innerText !== "") return; // Çift tıklamayı önle
+
+    const allBtns = document.querySelectorAll('#examOptionsArea button');
+    
+    if (selectedIdx === correctIdx) {
+        btn.classList.remove('btn-outline-light');
+        btn.classList.add('btn-success');
+        currentExamCorrect++;
+        document.getElementById('examFeedbackArea').innerHTML = "<span class='text-success'>DOĞRU! Harikasın Hocam.</span>";
+    } else {
+        btn.classList.remove('btn-outline-light');
+        btn.classList.add('btn-danger');
+        allBtns[correctIdx].classList.remove('btn-outline-light');
+        allBtns[correctIdx].classList.add('btn-success'); // Doğruyu göster
+        document.getElementById('examFeedbackArea').innerHTML = "<span class='text-danger'>YANLIŞ! Dikkat et.</span>";
+    }
+    
+    setTimeout(() => {
+        document.getElementById('examFeedbackArea').innerText = "";
+        currentExamQIndex++;
+        loadSubjectQuestion();
+    }, 1200);
+}
+
+function startExamTimer() {
+    clearInterval(examTimerInterval);
+    examTimerInterval = setInterval(() => {
+        examSeconds--;
+        const m = Math.floor(examSeconds / 60);
+        const s = examSeconds % 60;
+        document.getElementById('examTimer').innerText = `${m}:${s < 10 ? '0'+s : s}`;
+        if (examSeconds <= 0) finishSubjectExam();
+    }, 1000);
+}
+
+function finishSubjectExam() {
+    clearInterval(examTimerInterval);
+    alert(`SINAV BİTTİ!\nDoğru Sayısı: ${currentExamCorrect} / 50\nBaşarı Oranı: %${(currentExamCorrect/50)*100}`);
+    closeGame('academicExamModal');
+}
+
+</script>
+</body>
+</html>
